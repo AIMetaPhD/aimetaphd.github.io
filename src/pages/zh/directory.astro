@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DirectoryExplorer from '../../components/DirectoryExplorer.astro';
+import { t } from '../../lib/i18n';
+import { routeForLocale, siteConfig } from '../../lib/catalog';
+
+const locale = 'zh';
+const ui = t(locale);
+const currentPath = routeForLocale(locale, 'directory/');
+---
+
+<BaseLayout
+  title={`${ui.directoryTitle} · ${siteConfig.brand.siteTitle.zh}`}
+  description={ui.directoryLead}
+  locale={locale}
+  currentPath={currentPath}
+>
+  <DirectoryExplorer locale={locale} />
+</BaseLayout>

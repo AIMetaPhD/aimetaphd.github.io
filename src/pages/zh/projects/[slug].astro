@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDossier from '../../../components/ProjectDossier.astro';
+import { catalog, routeForLocale, siteConfig, type Project } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return catalog.projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const locale = 'zh';
+const currentPath = routeForLocale(locale, `projects/${project.id}/`);
+---
+
+<BaseLayout
+  title={`${project.name.zh} · ${siteConfig.brand.siteTitle.zh}`}
+  description={project.shortSummary.zh}
+  locale={locale}
+  currentPath={currentPath}
+>
+  <ProjectDossier project={project} locale={locale} />
+</BaseLayout>

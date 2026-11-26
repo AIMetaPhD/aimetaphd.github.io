@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "name": "AIMetaPhD",
+    "nameZh": "AI元博士",
+    "siteTitle": {
+      "en": "AIMetaPhD Product Gallery",
+      "zh": "AIMetaPhD 产品展馆"
+    },
+    "tagline": {
+      "en": "Archive index of local-first AI tools, agent workflows & research utilities.",
+      "zh": "本地优先 AI 工具、智能体工作流与科研实用软件档案索引。"
+    },
+    "location": "Hong Kong"
+  },
+  "links": {
+    "siteUrl": "https://aimetaphd.github.io",
+    "basePath": "/",
+    "githubOwner": "AIMetaPhD",
+    "repoUrl": "https://github.com/AIMetaPhD/aimetaphd.github.io",
+    "profileUrl": "https://github.com/AIMetaPhD/AIMetaPhD",
+    "blogUrl": "https://aimetaphd.github.io/AIMetaPhD-Blog/"
+  },
+  "license": {
+    "code": "MIT",
+    "thirdPartyNoticeFile": "THIRD_PARTY_NOTICES.md"
+  }
+}

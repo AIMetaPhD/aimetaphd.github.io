@@ -1,0 +1,1042 @@
+{
+  "version": "1.0.0",
+  "checkedAt": "2026-11-26",
+  "sourceReadme": {
+    "url": "https://github.com/AIMetaPhD/AIMetaPhD/blob/main/README.md",
+    "commitSha": "6568c45edd43217c7d2038e3bc7e246ce0e283b0"
+  },
+  "tasks": [
+    {
+      "id": "agent-collab",
+      "label": { "en": "Agent Collaboration & Continuity", "zh": "Agent 协作与接续" },
+      "description": {
+        "en": "Multi-agent sessions, cross-tool handoffs, project memory, and remote debugging ledgers.",
+        "zh": "多智能体协同、跨工具/跨设备接续、项目记忆与远程调试台账。"
+      }
+    },
+    {
+      "id": "research-writing",
+      "label": { "en": "Research Writing & Dissemination", "zh": "科研写作与传播" },
+      "description": {
+        "en": "LaTeX review, Overleaf AI sidebars, paper guardrails, and multimodal paper promotion.",
+        "zh": "LaTeX 审阅、本地 Overleaf 协作、论文护栏模板与论文多模态传播。"
+      }
+    },
+    {
+      "id": "ai-efficiency",
+      "label": { "en": "AI Usage & Workflow Efficiency", "zh": "AI 使用与效率工具" },
+      "description": {
+        "en": "Local token observability, cache diagnostics, and privacy-first desktop workflow ergonomics.",
+        "zh": "本机 Token 消耗监控、缓存诊断与隐私优先的桌面效率工具。"
+      }
+    },
+    {
+      "id": "community-learning",
+      "label": { "en": "Community & Reference", "zh": "社区与学习资料" },
+      "description": {
+        "en": "Live community invite boards and archived Chinese reference collections.",
+        "zh": "社区互助在线站点与静态归档参考资料库。"
+      }
+    }
+  ],
+  "runModes": [
+    { "id": "local-service", "label": { "en": "Runs on 127.0.0.1", "zh": "本机 127.0.0.1 服务" } },
+    { "id": "docker-stack", "label": { "en": "Local Docker Stack", "zh": "本地 Docker 栈" } },
+    { "id": "template-cli", "label": { "en": "Git Template + Local UI/CLI", "zh": "Git 模板 + 本地界面/CLI" } },
+    { "id": "macos-build", "label": { "en": "macOS Source Build", "zh": "macOS 源码构建" } },
+    { "id": "online-web", "label": { "en": "Live Website", "zh": "在线网站" } },
+    { "id": "docs-reference", "label": { "en": "Markdown Reference Repo", "zh": "Markdown 资料仓库" } }
+  ],
+  "stages": [
+    { "id": "released", "label": { "en": "Tagged Release", "zh": "已发 Release" } },
+    { "id": "candidate", "label": { "en": "Technical Candidate", "zh": "技术候选" } },
+    { "id": "pre-release", "label": { "en": "Pre-release", "zh": "预发布" } },
+    { "id": "tag-only", "label": { "en": "Tag Only · Build from Source", "zh": "仅源码 Tag（需自行构建）" } },
+    { "id": "public-no-release", "label": { "en": "Public Source · No Release", "zh": "公开源码 · 暂无 Release" } },
+    { "id": "live-site", "label": { "en": "Live External Site", "zh": "在线外部站点" } },
+    { "id": "archived", "label": { "en": "Archived Demo", "zh": "已归档 Demo" } },
+    { "id": "reference", "label": { "en": "Static Reference Archive", "zh": "静态资料归档" } }
+  ],
+  "projects": [
+    {
+      "id": "paperrelay",
+      "archiveNumber": "01",
+      "name": { "en": "PaperRelay", "zh": "PaperRelay" },
+      "repoName": "paperrelay",
+      "emoji": "📣",
+      "profileSection": "for-builders",
+      "featuredOrder": 1,
+      "tasks": ["research-writing"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "released",
+      "shortSummary": {
+        "en": "Local-first academic paper dissemination workbench: PDF in, bilingual copy, narrated MP4, and deployable page out.",
+        "zh": "本地优先的科研论文传播工作台：导入 PDF，在本机生成中英文案、旁白字幕 MP4 与可部署项目主页。"
+      },
+      "problem": {
+        "en": "Turning a finished paper PDF into release copy, a short narrated video, and a static project page usually requires stitching multiple tools and repeating checks when the paper changes.",
+        "zh": "论文完成后制作中英文案、带字幕介绍视频和项目主页往往需要在多个工具间反复搬运，论文更新后物料也容易脱节。"
+      },
+      "audience": {
+        "en": "Researchers and lab groups preparing bilingual paper releases and project pages on a local Windows 11 or Python 3.11+ workstation.",
+        "zh": "需要在本机整理双语论文传播物料、介绍视频与静态项目主页的科研作者或课题组。"
+      },
+      "whatItDoes": {
+        "en": "Parses PDF text and figures via PyMuPDF, checks metadata against arXiv/Semantic Scholar/OpenAlex, generates bilingual social drafts with deterministic number verification, renders 1920x1080 H.264/AAC MP4 videos via Playwright + Edge TTS + FFmpeg, and exports static project pages.",
+        "zh": "通过 PyMuPDF 解析论文文本与插图，支持检索学术元数据与可核查数值事实，生成中英文案、1080p 旁白字幕 MP4（Playwright + Edge TTS + FFmpeg）及响应式的静态项目主页，并用状态矩阵追踪物料过期。"
+      },
+      "stageNote": {
+        "en": "Public v0.1.1 release (source archive ZIP attached). Verified by author on Windows 11 with local FFmpeg and Ollama/Magpie; 20 CI regression checks cover core workflows.",
+        "zh": "已发布 v0.1.1 Release（附源码压缩包）。作者已在 Windows 11 + 本机 FFmpeg 与 Ollama/Magpie 环境验证；仓库 CI 含 20 项回归测试。"
+      },
+      "platformRequirements": {
+        "en": "Python 3.11+, local FFmpeg/FFprobe for MP4 rendering, Playwright Chromium, and optional local Ollama or OpenAI-compatible gateway. Edge TTS narration requires internet access.",
+        "zh": "需要 Python 3.11+、本机 FFmpeg/FFprobe（生成视频）、Playwright Chromium，以及可选本机 Ollama 或兼容网关；Edge TTS 语音合成需要联网。"
+      },
+      "knownLimits": {
+        "en": "Does not auto-post to WeChat, Xiaohongshu, X, or LinkedIn (manual copy/export only); requires local FFmpeg and network access for Edge TTS; scanned PDFs without a text layer are not supported in v0.1.1; third-party dependencies include PyMuPDF (AGPL/commercial) and edge-tts (LGPL-3.0).",
+        "zh": "不自动发帖到微信、小红书、X 或 LinkedIn（仅支持复制导出）；旁白依赖 Edge TTS 联网且视频依赖本机 FFmpeg；v0.1.1 不支持无文本层扫描件；第三方依赖含 PyMuPDF（AGPL/商业许可）与 edge-tts（LGPL-3.0）。"
+      },
+      "stack": ["Python 3.11+", "FastAPI", "SQLite", "PyMuPDF", "FFmpeg", "Playwright", "edge-tts"],
+      "runCommand": "python -m venv .venv && .\\.venv\\Scripts\\python.exe run.py",
+      "defaultPort": 8787,
+      "license": {
+        "spdx": "MIT",
+        "note": {
+          "en": "Own code MIT; review THIRD_PARTY_LICENSES.md (PyMuPDF AGPL/commercial, edge-tts LGPL-3.0) before redistributing.",
+          "zh": "自有代码采用 MIT；再分发前需查阅 THIRD_PARTY_LICENSES.md（含 PyMuPDF AGPL/商业及 edge-tts LGPL-3.0 声明）。"
+        }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/paperrelay",
+        "repo": "AIMetaPhD/paperrelay",
+        "branch": "master",
+        "commitSha": "3d19883c762063d1627cbc78ccbed6721f92a50c",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": "v0.1.1",
+        "url": "https://github.com/AIMetaPhD/paperrelay/releases/tag/v0.1.1",
+        "hasDownloadableArchive": true,
+        "archiveAssetName": "PaperRelay-v0.1.1-source.zip",
+        "archiveKind": "source-zip"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Local Run Guide", "zh": "本地运行指南" },
+          "url": "https://github.com/AIMetaPhD/paperrelay#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"
+        },
+        "secondary": [
+          {
+            "kind": "download-source-zip",
+            "label": { "en": "Source Archive (v0.1.1 ZIP)", "zh": "下载源码包 (v0.1.1 ZIP)" },
+            "url": "https://github.com/AIMetaPhD/paperrelay/releases/download/v0.1.1/PaperRelay-v0.1.1-source.zip"
+          },
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/paperrelay"
+          }
+        ]
+      },
+      "media": {
+        "kind": "official-screenshot",
+        "src": "/media/paperrelay-home.webp",
+        "width": 1280,
+        "height": 978,
+        "gallery": [
+          {
+            "src": "/media/paperrelay-home.webp",
+            "width": 1280,
+            "height": 978,
+            "alt": { "en": "PaperRelay home workspace showing PDF upload dropzone and parsed LoRa example paper", "zh": "PaperRelay 首页工作区截图，显示 PDF 导入区与 LoRa 示例论文条目" },
+            "caption": { "en": "Official repository screenshot (docs/screenshots/01_home.png) using the public arXiv:2106.09685 LoRa paper sample.", "zh": "仓库公开截图（docs/screenshots/01_home.png），演示数据为公开论文 LoRa（arXiv:2106.09685）。" }
+          },
+          {
+            "src": "/media/paperrelay-project.webp",
+            "width": 1280,
+            "height": 1740,
+            "alt": { "en": "PaperRelay paper card, extracted verifiable numeric facts, and figure extraction view", "zh": "PaperRelay 论文事实核查与插图抽取界面截图" },
+            "caption": { "en": "Official repository screenshot (docs/screenshots/02_project.png): verified facts table and figure cards.", "zh": "仓库公开截图（docs/screenshots/02_project.png）：可核查数值事实表与插图抽取视图。" }
+          }
+        ],
+        "alt": { "en": "PaperRelay workspace showing PDF upload dropzone and parsed LoRa example paper", "zh": "PaperRelay 工作区截图，显示 PDF 导入区与 LoRa 示例论文" },
+        "caption": { "en": "Official repository screenshot (docs/screenshots/01_home.png), MIT repository asset.", "zh": "仓库公开截图（docs/screenshots/01_home.png），来自 MIT 公开仓库。" },
+        "attribution": "AIMetaPhD/paperrelay (docs/screenshots/01_home.png)",
+        "license": "MIT"
+      },
+      "tags": ["paper", "pdf", "video", "promotion", "fastapi", "local-first"]
+    },
+    {
+      "id": "agent-continuity",
+      "archiveNumber": "02",
+      "name": { "en": "Agent Continuity", "zh": "Agent Continuity" },
+      "repoName": "agent-continuity",
+      "emoji": "🔄",
+      "profileSection": "for-builders",
+      "featuredOrder": 2,
+      "tasks": ["agent-collab"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "released",
+      "shortSummary": {
+        "en": "Local-first workspace for versioned agent definitions, project memory, and verifiable CLI handoffs across tools and devices.",
+        "zh": "本地优先的智能体工作台：版本化 Agent 定义、项目记忆与可验证的跨工具/跨设备接续交接。"
+      },
+      "problem": {
+        "en": "Switching between Claude Code, Codex, or machines forces developers to copy chat history by hand without knowing what the next session actually read or changed.",
+        "zh": "在 Claude Code、Codex 或多台设备之间切换时，常需手动复制上下文，且难以核对下一任智能体是否真正读取并落实交接内容。"
+      },
+      "audience": {
+        "en": "Developers coordinating work across Claude Code, Codex CLI, Windows, and Linux/WSL2 repositories.",
+        "zh": "需要在 Claude Code、Codex CLI 与多设备之间保持项目记忆与可核查工作交接的开发者。"
+      },
+      "whatItDoes": {
+        "en": "Stores per-project Git data repositories under ~/.agent-continuity, versions CLAUDE.md/AGENTS.md definitions with unified diffs, manages current/historical/revoked memory facts, records handoffs, launches real Claude Code or Codex continuations, and separates saved/delivered/read/used evidence layers.",
+        "zh": "在本地 ~/.agent-continuity 为每个项目维护独立 Git 数据仓库：支持 Agent 定义版本化与托管块应用回滚、分状态记忆管理、接续创建，并可从网页发起真实 Claude Code / Codex CLI 任务与分层回执追踪。"
+      },
+      "stageNote": {
+        "en": "Public v0.1.2 release with Agent_Continuity_v0.1.2_source.zip (source package, not an installer). Windows and WSL2/Linux paths tested; macOS startup script is unverified on physical Mac hardware.",
+        "zh": "已发布 v0.1.2 Release，提供 Agent_Continuity_v0.1.2_source.zip（源码压缩包，非安装程序）。Windows 与 WSL2/Linux 路径已测，macOS 启动脚本尚未在真机实测。"
+      },
+      "platformRequirements": {
+        "en": "Python 3.11+ (Flask runtime installed automatically via scripts/start_windows.bat or start_linux.sh) and Git; Claude Code CLI or Codex CLI required only for live agent continuations.",
+        "zh": "需要 Python 3.11+ 与 Git（启动脚本会自动创建 .venv 安装 Flask）；仅发起真实自动接续时需要本机 Claude Code 或 Codex CLI。"
+      },
+      "knownLimits": {
+        "en": "Without Claude Code or Codex CLI installed, local memory/definition/handoff storage still works but live continuation cannot run; single-user local loopback UI only; never syncs active SQLite/WAL or host credentials; macOS behavior unverified on real hardware.",
+        "zh": "若未安装 Claude Code 或 Codex CLI，本地存储与审阅可用但无法执行真实接续；仅限单人本机回环使用；不实时协同编辑；macOS 尚未真机验证。"
+      },
+      "stack": ["Python 3.11+", "Flask", "Git", "SQLite-free JSON/JSONL"],
+      "runCommand": "python app.py --port 8765 --open",
+      "defaultPort": 8765,
+      "license": {
+        "spdx": "MIT",
+        "note": {
+          "en": "MIT license; Flask (BSD-3-Clause) is the sole runtime dependency.",
+          "zh": "项目采用 MIT 许可；唯一运行时依赖为 Flask（BSD-3-Clause）。"
+        }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/agent-continuity",
+        "repo": "AIMetaPhD/agent-continuity",
+        "branch": "main",
+        "commitSha": "1d6fcb4eeb96a937bddcc17bdc5f67423efd43d0",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": "v0.1.2",
+        "url": "https://github.com/AIMetaPhD/agent-continuity/releases/tag/v0.1.2",
+        "hasDownloadableArchive": true,
+        "archiveAssetName": "Agent_Continuity_v0.1.2_source.zip",
+        "archiveKind": "source-zip"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Local Run Guide", "zh": "本地运行指南" },
+          "url": "https://github.com/AIMetaPhD/agent-continuity#quick-start"
+        },
+        "secondary": [
+          {
+            "kind": "download-source-zip",
+            "label": { "en": "Source Archive (v0.1.2 ZIP)", "zh": "下载源码包 (v0.1.2 ZIP)" },
+            "url": "https://github.com/AIMetaPhD/agent-continuity/releases/download/v0.1.2/Agent_Continuity_v0.1.2_source.zip"
+          },
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/agent-continuity"
+          }
+        ]
+      },
+      "media": {
+        "kind": "runtime-screenshot-synthetic",
+        "src": "/media/agent-continuity-demo.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "Agent Continuity v0.1.2 web interface displaying the Handoffs view with built-in demo-project fixture", "zh": "Agent Continuity v0.1.2 网页界面截图，使用内置 demo-project 示例工程展示接续创建与交接记录" },
+        "caption": { "en": "Runtime capture of v0.1.2 running locally against built-in examples/demo-project (local path redacted for privacy).", "zh": "v0.1.2 本地运行截图，使用仓库内置 examples/demo-project 示例工程（本机路径已做隐私脱敏）。" },
+        "attribution": "Captured locally from AIMetaPhD/agent-continuity v0.1.2 (1d6fcb4) with built-in demo-project",
+        "license": "MIT"
+      },
+      "tags": ["agent", "handoff", "memory", "claude-code", "codex", "git"]
+    },
+    {
+      "id": "antigravity-token-dashboard",
+      "archiveNumber": "03",
+      "name": { "en": "Antigravity Token Lens", "zh": "Antigravity Token Lens" },
+      "repoName": "antigravity-token-dashboard",
+      "emoji": "📊",
+      "profileSection": "for-builders",
+      "featuredOrder": 3,
+      "tasks": ["ai-efficiency"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "public-no-release",
+      "shortSummary": {
+        "en": "Zero-dependency Python Local Web APP parsing Google Antigravity session transcripts into token, cache-hit, and cost analytics.",
+        "zh": "零依赖 Python 本地 Web 应用：解析本机 Google Antigravity 会话日志，展示 Token 消耗、缓存命中率与预估费用。"
+      },
+      "problem": {
+        "en": "Individual Google Antigravity Pro users have no Workspace Business admin billing console to inspect per-step token burn and prompt-cache hit rates.",
+        "zh": "个人 Pro 账号缺少团队管理后台，难以直观了解每次模型交互的上下文、输出与 Prompt Cache 命中节省情况。"
+      },
+      "audience": {
+        "en": "Individual Google Antigravity IDE/CLI users who want offline log parsing on their own machine (repo slug: antigravity-token-dashboard).",
+        "zh": "希望在本机离线解析 Antigravity 会话日志的个人用户（仓库原名为 antigravity-token-dashboard）。"
+      },
+      "whatItDoes": {
+        "en": "Runs a standard-library Python HTTP server on 127.0.0.1:4040 that reads ~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl, aggregates daily input/output/cache tokens, computes estimated USD costs via pricing.py, and renders live charts and filterable request logs.",
+        "zh": "仅用 Python 标准库启动 127.0.0.1:4040 本地服务，扫描本地 transcript.jsonl 日志，计算每日输入/输出/缓存 Token 与预估费用，并提供图表与可搜索的调用明细流水。"
+      },
+      "stageNote": {
+        "en": "Public MIT source repository (commit 9d3c3df); no GitHub Release or packaged installer has been published yet. Self-verified with test_verify.py.",
+        "zh": "MIT 开源仓库（提交 9d3c3df），目前暂无 GitHub Release 或安装包；仓库内含 test_verify.py 自测脚本。"
+      },
+      "platformRequirements": {
+        "en": "Python 3.10+ (standard library only, no pip install). Browser requires network access once to load Tailwind CSS and Chart.js CDNs used in templates/index.html.",
+        "zh": "需要 Python 3.10+（纯标准库，无需 pip 安装）；前端模板引用 Tailwind 与 Chart.js CDN，浏览器渲染图表需可访问外部 CDN。"
+      },
+      "knownLimits": {
+        "en": "Displays Antigravity Token Lens in the UI and Profile README while the repository name remains antigravity-token-dashboard; cost figures are estimates derived from static model pricing tables; frontend chart template loads Tailwind/Chart.js from CDN.",
+        "zh": "页面与 Profile README 展示名为 Antigravity Token Lens，仓库路径为 antigravity-token-dashboard；费用基于内置费率估算；前端图表依赖 CDN 脚本。"
+      },
+      "stack": ["Python 3 stdlib", "http.server", "JSONL scanner", "Chart.js (CDN)"],
+      "runCommand": "python server.py",
+      "defaultPort": 4040,
+      "license": {
+        "spdx": "MIT",
+        "note": {
+          "en": "MIT license (Python backend); HTML template references CDN Tailwind/Chart.js.",
+          "zh": "仓库代码采用 MIT 许可；HTML 模板通过 CDN 加载 Tailwind 与 Chart.js。"
+        }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/antigravity-token-dashboard",
+        "repo": "AIMetaPhD/antigravity-token-dashboard",
+        "branch": "main",
+        "commitSha": "9d3c3df42a29b20eac43133f0d1dc750f52e9c82",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Local Run Guide", "zh": "本地运行指南" },
+          "url": "https://github.com/AIMetaPhD/antigravity-token-dashboard#-quick-start"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/antigravity-token-dashboard"
+          }
+        ]
+      },
+      "media": {
+        "kind": "runtime-screenshot-synthetic",
+        "src": "/media/antigravity-token-lens-demo.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "Antigravity Token Lens live dashboard running locally with synthetic demo session transcripts", "zh": "Antigravity Token Lens 本地运行看板截图，使用合成示例会话日志展示 KPI、柱状图与环形图" },
+        "caption": { "en": "Real UI captured from public commit 9d3c3df using --brain-dir pointing to synthetic sample logs (no personal transcripts).", "zh": "基于公开提交 9d3c3df 启动实测，通过 --brain-dir 指向纯合成示例日志（不含真实个人记录）。" },
+        "attribution": "Captured locally from AIMetaPhD/antigravity-token-dashboard (9d3c3df) with synthetic transcript fixture",
+        "license": "MIT"
+      },
+      "tags": ["token", "observability", "cache", "antigravity", "python", "local-first"]
+    },
+    {
+      "id": "agentroundtable",
+      "archiveNumber": "04",
+      "name": { "en": "Agent Roundtable", "zh": "Agent Roundtable" },
+      "repoName": "agentroundtable",
+      "emoji": "🗣️",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["agent-collab"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "released",
+      "shortSummary": {
+        "en": "Zero-npm-dependency Node.js meeting room connecting Codex CLI and Claude Code sessions over one SHA-256 project snapshot.",
+        "zh": "零第三方 npm 依赖的多智能体本地会议室：让 Codex CLI 与 Claude Code 会话基于同一份 SHA-256 项目快照协作。"
+      },
+      "problem": {
+        "en": "Running multi-agent design reviews currently means copying prompts and answers manually across separate terminal windows.",
+        "zh": "同时让多个编码 Agent 讨论评审同一份文档时，通常需要人工在多个窗口间来回粘贴消息，版本也极易错位。"
+      },
+      "audience": {
+        "en": "Developers running Node.js >= 22.12 who want either offline deterministic mock demos or real Codex/Claude Code multi-agent rooms.",
+        "zh": "使用 Node.js >= 22.12、希望在本地组织 Codex 与 Claude Code 协同讨论或离线 Mock 演示的开发者。"
+      },
+      "whatItDoes": {
+        "en": "Uses Node.js native node:sqlite and SSE on 127.0.0.1:8820. Supports human-only prompting, native thread/session resume, SHA-256 read-only .md/.txt file snapshots, single/A-B-A/chain turns, explicit TTL human write approvals with post-run scope guards, and an offline MockProvider.",
+        "zh": "基于 Node.js 原生 node:sqlite 与 SSE 运行于 127.0.0.1:8820。支持冻结 .md/.txt 只读快照（SHA-256 校验）、单答/A→B→A/接龙轮转、带越界回滚的人工写授权，以及离线 MockProvider 演示模式。"
+      },
+      "stageNote": {
+        "en": "Public v0.1.0 release (tag only, no custom binary asset). Offline MockProvider verification (test_verify.py) is distinct from real Codex/Claude CLI execution.",
+        "zh": "已发布 v0.1.0 Release（源码标签，无独立安装包）。仓库内 test_verify.py 验证离线 Mock 模式，不能替代真实 Codex/Claude CLI 联调验证。"
+      },
+      "platformRequirements": {
+        "en": "Node.js >= 22.12 (native node:sqlite). Mock mode requires zero accounts; real agent mode requires logged-in Codex CLI and/or Claude Code CLI with a local MagPie-compatible gateway.",
+        "zh": "需要 Node.js >= 22.12（使用原生 node:sqlite）。Mock 模式零外部依赖；真实模式需要本机已登录 Codex CLI 及 Claude Code + 本地 MagPie 兼容网关。"
+      },
+      "knownLimits": {
+        "en": "Mock mode echoes snapshot SHA-256 deterministically and does not validate live LLM execution; Codex may reject concurrent resume due to thread-store writer locks; built-in Windows SAPI recognition is unreliable for mixed CN/EN speech.",
+        "zh": "离线 Mock 模式仅确定性回显快照哈希，不代表真实大模型调用已验证；Codex 正被其他进程占用会话时会报 writer 锁冲突；内置 SAPI 对中英混说语音识别有限。"
+      },
+      "stack": ["Node.js 24", "node:sqlite", "SSE", "HTML/JS"],
+      "runCommand": "npm run start:mock",
+      "defaultPort": 8820,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license; zero runtime npm dependencies.", "zh": "MIT 许可；零第三方运行时 npm 依赖。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/agentroundtable",
+        "repo": "AIMetaPhD/agentroundtable",
+        "branch": "main",
+        "commitSha": "9bff9a2c9765c5ccd873a6534393b524d4ff1205",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "url": "https://github.com/AIMetaPhD/agentroundtable/releases/tag/v0.1.0",
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Mock & Real Setup Guide", "zh": "本地运行指南（Mock/真实）" },
+          "url": "https://github.com/AIMetaPhD/agentroundtable#quick-start--mock-mode-no-accounts-no-network"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "Release v0.1.0 & Source", "zh": "v0.1.0 与源码" },
+            "url": "https://github.com/AIMetaPhD/agentroundtable/releases/tag/v0.1.0"
+          }
+        ]
+      },
+      "media": {
+        "kind": "runtime-screenshot-synthetic",
+        "src": "/media/agentroundtable-mock.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "Agent Roundtable v0.1.0 running in offline MockProvider mode showing an A-B-A turn echoing snapshot SHA-256", "zh": "Agent Roundtable v0.1.0 离线 Mock 模式运行截图，显示 Codex 与 Claude Code A-B-A 轮转并回显快照 SHA-256" },
+        "caption": { "en": "Real v0.1.0 UI captured in deterministic Mock mode (R2_PROVIDER_MOCK=1) over a sample README snapshot.", "zh": "v0.1.0 真实界面在离线 Mock 模式（R2_PROVIDER_MOCK=1）下运行截图，仅用于流程展示。" },
+        "attribution": "Captured locally from AIMetaPhD/agentroundtable v0.1.0 (9bff9a2) in mock mode",
+        "license": "MIT"
+      },
+      "tags": ["multi-agent", "codex", "claude-code", "sqlite", "sse", "mock-mode"]
+    },
+    {
+      "id": "agent-latex-workflow",
+      "archiveNumber": "05",
+      "name": { "en": "Agent-first Paper Workflow", "zh": "Agent-first 论文工作流" },
+      "repoName": "agent-latex-workflow",
+      "emoji": "📄",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["research-writing", "agent-collab"],
+      "artifactType": "template",
+      "runMode": "template-cli",
+      "stage": "released",
+      "shortSummary": {
+        "en": "GitHub LaTeX paper template with strict AGENTS.md guardrails, invariant checks, PDF diffs, and a stdlib local Companion UI.",
+        "zh": "具备 AGENTS.md 护栏、学术数值不变量检查、PDF Diff 与本地陪伴面板的科研论文 Git 模板。"
+      },
+      "problem": {
+        "en": "Letting coding agents edit academic manuscripts risks silent number/citation drift, while supervisors who avoid Git struggle to review diffs.",
+        "zh": "让编码 Agent 协助修改 LaTeX 论文可能误改实验数字或引用，而不使用 Git 的导师也难直接查看改动。"
+      },
+      "audience": {
+        "en": "Researchers maintaining private Git LaTeX repositories alongside coding agents and non-Git co-authors.",
+        "zh": "使用私有 Git 仓库撰写论文、并需为非 Git 合作者打包审阅材料的研究者。"
+      },
+      "whatItDoes": {
+        "en": "Provides a compilable multi-file synthetic paper, AGENTS.md/CLAUDE.md contract, three skills (paper-edit, paper-review, paper-release), invariant auditors, PDF diff/review-pack tooling, and a zero-dependency Python Local Companion UI.",
+        "zh": "提供可编译示例论文、AGENTS.md 契约、paper-edit/review/release 技能、数值/公式/引用不变量审计工具、导师审阅包生成脚本及零依赖 Python 本地工作台。"
+      },
+      "stageNote": {
+        "en": "Public v0.1.0 template release with GitHub Actions CI workflows; intended to be instantiated as your own private repository.",
+        "zh": "已发布 v0.1.0 模板版本并配有 CI 工作流；推荐通过 GitHub Use this template 创建个人私有仓库使用。"
+      },
+      "platformRequirements": {
+        "en": "Git >= 2.23, a TeX distribution with latexmk + bibtex (TeX Live or MiKTeX), and Python >= 3.10 (standard library only).",
+        "zh": "需要 Git >= 2.23、TeX 发行版（TeX Live 或 MiKTeX 含 latexmk/bibtex）以及 Python >= 3.10（仅标准库）。"
+      },
+      "knownLimits": {
+        "en": "Not a cloud Overleaf replacement or standalone LaTeX compiler; the Companion UI runs locally to trigger latexmk and generate scoped agent prompts without calling any model API itself.",
+        "zh": "本身不是云端编辑器或 TeX 编译器；Companion UI 仅在本地调用 latexmk 并生成约束提示词，不自带大模型接口。"
+      },
+      "stack": ["LaTeX", "Git Template", "Python 3.10+ stdlib", "latexmk", "AGENTS.md"],
+      "runCommand": "latexmk && python ui/server.py",
+      "defaultPort": 8765,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license; see THIRD_PARTY_NOTICES.md in repo.", "zh": "MIT 许可；详见仓库内 THIRD_PARTY_NOTICES.md。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/agent-latex-workflow",
+        "repo": "AIMetaPhD/agent-latex-workflow",
+        "branch": "main",
+        "commitSha": "95f552779e94bfc34a4c2e870ade91c807440f47",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "url": "https://github.com/AIMetaPhD/agent-latex-workflow/releases/tag/v0.1.0",
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "use-template",
+          "label": { "en": "Use Template & Quickstart", "zh": "使用模板与指南" },
+          "url": "https://github.com/AIMetaPhD/agent-latex-workflow"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "Release v0.1.0", "zh": "查看 v0.1.0" },
+            "url": "https://github.com/AIMetaPhD/agent-latex-workflow/releases/tag/v0.1.0"
+          }
+        ]
+      },
+      "media": {
+        "kind": "runtime-screenshot-synthetic",
+        "src": "/media/agent-latex-workflow-ui.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "Agent-first Paper Workflow Local Companion UI showing Environment, Build, Preview, and Agent Prompt panels", "zh": "Agent-first 论文工作流本地 Companion UI 截图，显示环境检查、编译、PDF 预览与 Agent 提示词构建器" },
+        "caption": { "en": "Real Local Companion UI (ui/server.py) captured from v0.1.0 against the template's synthetic paper.", "zh": "v0.1.0 本地 Companion UI（ui/server.py）在内置合成示例论文下的真实运行截图。" },
+        "attribution": "Captured locally from AIMetaPhD/agent-latex-workflow v0.1.0 (95f5527)",
+        "license": "MIT"
+      },
+      "tags": ["latex", "template", "guardrails", "paper-review", "agents-md"]
+    },
+    {
+      "id": "paper-familiar",
+      "archiveNumber": "06",
+      "name": { "en": "PaperFamiliar", "zh": "PaperFamiliar" },
+      "repoName": "paper-familiar",
+      "emoji": "🔍",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["research-writing"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "candidate",
+      "shortSummary": {
+        "en": "Local-first LaTeX manuscript review workbench with exact-quote evidence ledger and author-owned prose style baseline.",
+        "zh": "本地优先的 LaTeX 审阅工作台：每条发现必须给出原文精确引用，写作风格仅学习用户标注的本人论文。"
+      },
+      "problem": {
+        "en": "Generic writing checkers hallucinate issues, score prose arbitrarily, or send unpublished manuscripts to third-party servers.",
+        "zh": "通用写作检查工具容易误报、随意打分，或将未发表稿件上传至外部云端服务。"
+      },
+      "audience": {
+        "en": "Academic writers wanting deterministic citation/label/ref checks and private style comparison on Python 3.11–3.13.",
+        "zh": "希望在本机对 .tex/.bib 文稿做确定性引用核查与私有风格对比的科研作者。"
+      },
+      "whatItDoes": {
+        "en": "Serves API + UI at 127.0.0.1:8420: scans multi-file .tex/.bib/.zip uploads with exact line/column quotes, builds a model-free cognitive map, measures style drift strictly from author-marked sections, and exports structured findings without copying full manuscript text.",
+        "zh": "由单进程在 127.0.0.1:8420 提供服务：安全解析 .tex/.bib/.zip，检查未定义引用与标签，构建无需大模型的文稿结构导航，并基于用户自标段落生成克制的风格漂移提示与发现报告。"
+      },
+      "stageNote": {
+        "en": "v0.1 technical candidate (no GitHub Release). Self-tested on Windows 11 x64 (60 unit tests, 36 self-run Playwright checks); independent Muse QA verdicts, owner blind evaluation, macOS/Linux execution, and live cloud API are explicitly marked pending/untested in the README.",
+        "zh": "v0.1 技术候选版（暂无 Release）。作者已在 Windows 11 x64 完成自测；独立 QA 判定、作者盲测验收、macOS/Linux 与真实云端模型调用均在原 README 中明确标为待测/未测。"
+      },
+      "platformRequirements": {
+        "en": "Python 3.11–3.13 and a modern browser; no Node, Docker, or TeX installation needed at runtime.",
+        "zh": "需要 Python 3.11–3.13 与现代浏览器；运行时无需安装 Node、Docker 或 TeX 发行版。"
+      },
+      "knownLimits": {
+        "en": "Not independently QA-accepted yet; no TeX compilation, no OCR/docx support, no automatic rewriting, and untested on macOS/Linux hosts.",
+        "zh": "尚未完成独立验收；不支持 TeX 编译、OCR/docx 或自动重写；macOS 与 Linux 尚未实机运行验证。"
+      },
+      "stack": ["Python 3.11–3.13", "FastAPI", "SQLite", "Static LaTeX Parser"],
+      "runCommand": "python -m venv .venv && .venv\\Scripts\\pip install -e . && paperfamiliar serve",
+      "defaultPort": 8420,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license; review THIRD_PARTY_NOTICES.md (academic-refchecker excluded due to GPL).", "zh": "MIT 许可；详见 THIRD_PARTY_NOTICES.md。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/paper-familiar",
+        "repo": "AIMetaPhD/paper-familiar",
+        "branch": "main",
+        "commitSha": "4b81c5c9f39be9eb02beb45ec8f9cffd98f3d18b",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Local Run Guide", "zh": "本地运行指南" },
+          "url": "https://github.com/AIMetaPhD/paper-familiar#run"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/paper-familiar"
+          }
+        ]
+      },
+      "media": {
+        "kind": "official-screenshot",
+        "src": "/media/paper-familiar-workbench.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "PaperFamiliar 3-pane demo workbench showing Paper map, LaTeX source viewer, and exact-quote Evidence ledger", "zh": "PaperFamiliar 三栏审阅工作台截图，展示论文地图、LaTeX 源码与精确引用发现列表" },
+        "caption": { "en": "Official repository screenshot (qa/evidence/G4/visual/firefox/demo-workbench.png) running against synthetic demo manuscript.", "zh": "仓库公开截图（qa/evidence/G4/visual/firefox/demo-workbench.png），演示文稿为纯合成测试稿件。" },
+        "attribution": "AIMetaPhD/paper-familiar (qa/evidence/G4/visual/firefox/demo-workbench.png)",
+        "license": "MIT"
+      },
+      "tags": ["latex", "review", "evidence", "style", "candidate", "local-first"]
+    },
+    {
+      "id": "ai-latex-studio",
+      "archiveNumber": "07",
+      "name": { "en": "AI LaTeX Studio", "zh": "AI LaTeX Studio" },
+      "repoName": "ai-latex-studio",
+      "emoji": "📄",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["research-writing"],
+      "artifactType": "local-web-app",
+      "runMode": "docker-stack",
+      "stage": "pre-release",
+      "shortSummary": {
+        "en": "Self-hosted Overleaf CE 6.3.2 Docker stack with an AI sidebar proposing undoable CodeMirror diff edits.",
+        "zh": "基于 Overleaf CE 6.3.2 Docker 栈的本地 LaTeX 工作台：AI 侧栏提供可审阅 Diff 与单步撤销编辑。"
+      },
+      "problem": {
+        "en": "Cloud LaTeX platforms expose drafts externally, while standalone AI scripts bypass Overleaf's editor history and PDF compile loop.",
+        "zh": "在线协同编译服务不便保留纯本地控制，而外部 AI 脚本修改论文容易脱离编辑器撤销栈与实时编译。"
+      },
+      "audience": {
+        "en": "Researchers on Linux x86_64 or Windows WSL2 Ubuntu 22.04 comfortable running Docker Compose stacks locally.",
+        "zh": "熟悉在 Linux x86_64 或 WSL2 Ubuntu 22.04 中运行 Docker Compose 的本地科研环境用户。"
+      },
+      "whatItDoes": {
+        "en": "Preserves Overleaf CE's native project/editor/compile/PDF workflow on 127.0.0.1:8080 and adds a collapsible AI sidebar backed by local Ollama or opt-in cloud keys; accepted diffs apply through CodeMirror transactions (Ctrl+Z undoable).",
+        "zh": "完整保留 Overleaf CE 原生项目与编译流（127.0.0.1:8080），在其旁叠加可折叠 AI 侧栏；接纳的修改经由 CodeMirror 事务写入编辑器，支持 Ctrl+Z 撤销与编译错误修复建议。"
+      },
+      "stageNote": {
+        "en": "Pre-release (v0.1.0 not published yet). Verified exclusively on Ubuntu 22.04 under WSL2 (Docker Engine 29.7.2, amd64 images, Chromium); macOS, Windows Docker Desktop, ARM64, Safari, and Firefox are untested.",
+        "zh": "预发布状态（尚未发布 v0.1.0）。仅在 WSL2 Ubuntu 22.04 x86_64 Docker 环境与 Chromium 上验证；macOS、ARM64 与 Firefox/Safari 均未测试。"
+      },
+      "platformRequirements": {
+        "en": "Linux x86_64 (or WSL2 Ubuntu 22.04), Docker Engine + Compose v2, openssl, and optional host Ollama.",
+        "zh": "需要 Linux x86_64（或 WSL2 Ubuntu 22.04）、Docker Engine + Compose v2、openssl 与可选宿主机 Ollama。"
+      },
+      "knownLimits": {
+        "en": "Not a desktop .exe/.app installer; trusted single-user loopback deployment only (not a multi-tenant LaTeX sandbox); AGPL-3.0 licensed; macOS and ARM64 hosts are unsupported/untested.",
+        "zh": "不是桌面端安装包；仅限信任的单人本机部署（非多租户安全沙箱）；采用 AGPL-3.0 协议；macOS 与 ARM64 未经验证。"
+      },
+      "stack": ["Overleaf CE 6.3.2", "Docker Compose", "TypeScript", "CodeMirror", "Ollama"],
+      "runCommand": "bash scripts/up.sh && bash scripts/create-admin.sh you@example.com",
+      "defaultPort": 8080,
+      "license": {
+        "spdx": "AGPL-3.0",
+        "note": { "en": "AGPL-3.0 license matching Overleaf CE integration; see NOTICE.md.", "zh": "采用 AGPL-3.0 协议；另附 NOTICE.md 说明。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/ai-latex-studio",
+        "repo": "AIMetaPhD/ai-latex-studio",
+        "branch": "main",
+        "commitSha": "9ecfccd83d6c3a7bebf6a6a6b8c32d45b05a9edd",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Docker Deployment Guide", "zh": "Docker 部署指南" },
+          "url": "https://github.com/AIMetaPhD/ai-latex-studio#quick-start-verified-path"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/ai-latex-studio"
+          }
+        ]
+      },
+      "media": {
+        "kind": "text-dossier",
+        "src": null,
+        "width": null,
+        "height": null,
+        "alt": { "en": "Technical architecture dossier for AI LaTeX Studio (no public screenshot shipped in repository)", "zh": "AI LaTeX Studio 技术档案卡片（仓库暂未提供公开界面截图）" },
+        "caption": { "en": "No public UI screenshot is committed in the repository; displaying verified architecture and platform constraints instead of a mockup.", "zh": "仓库未附公开 UI 截图，此处按规范仅展示已核查的平台栈与部署约束，不生成假界面图。" },
+        "attribution": "AIMetaPhD/ai-latex-studio README & docs",
+        "license": "AGPL-3.0"
+      },
+      "tags": ["overleaf", "latex", "docker", "agpl", "wsl2", "pre-release"]
+    },
+    {
+      "id": "shortcutsense",
+      "archiveNumber": "08",
+      "name": { "en": "ShortcutSense", "zh": "ShortcutSense" },
+      "repoName": "ShortcutSense",
+      "emoji": "⌨️",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["ai-efficiency"],
+      "artifactType": "native-app",
+      "runMode": "macos-build",
+      "stage": "tag-only",
+      "shortSummary": {
+        "en": "Privacy-first macOS menu-bar app that detects repeated app switching, suggests conflict-checked Carbon hotkeys, and measures usage.",
+        "zh": "隐私优先的 macOS 菜单栏应用：统计高频切回的应用，检查热键冲突并通过 Carbon 注册，衡量快捷键实际使用率。"
+      },
+      "problem": {
+        "en": "Users repeatedly switch to the same apps without knowing which global hotkeys would save time or conflict with existing app/system menus.",
+        "zh": "高频跨应用切换缺少数据依据，自行设置全局快捷键又容易与系统或各应用已有菜单冲突。"
+      },
+      "audience": {
+        "en": "macOS 14+ users with Xcode 16 / Swift 6 able to build and self-sign from source.",
+        "zh": "使用 macOS 14+ 并具备 Xcode 16 / Swift 6 编译自签名能力的桌面用户。"
+      },
+      "whatItDoes": {
+        "en": "Counts anonymous per-app activations by origin without ever recording typed text, titles, URLs, or clipboards; suggests Control+Option+Shift+<letter> after >=7 activations across >=2 days; checks system/menu conflicts; registers via Carbon and verifies OSStatus.",
+        "zh": "按来源统计应用切换频率（从不记录输入文字、窗口标题、URL 或剪贴板）；满足阈值后建议组合热键并校验系统/菜单冲突，调用 Carbon API 注册并追踪实际触发次数。"
+      },
+      "stageNote": {
+        "en": "Tag v0.1.0 exists in Git, but GitHub Releases currently lists 0 published binaries (README text vs Releases mismatch noted). 250 tests pass on Linux and target MacBook Air (macOS 26.6.2 arm64); human menu clicks, Gatekeeper fresh-copy launch, and 7-day field run are explicitly unverified.",
+        "zh": "仓库已有 v0.1.0 Git Tag，但 GitHub Releases 页面当前为空（无已发布安装包，已按核查结果移除下载按钮）。250 项测试在目标 Mac 与 Linux 通过；真人点击菜单、Gatekeeper 全新安装与连续 7 天实测明确未测。"
+      },
+      "platformRequirements": {
+        "en": "macOS 14+ with Xcode 16 (Swift 6). Self-signed local builds require macOS System Settings -> Open Anyway and Input Monitoring / optional Accessibility grants.",
+        "zh": "需要 macOS 14+ 与 Xcode 16（Swift 6）。本地自签名构建首次打开需通过系统设置“仍要打开”，并授予输入监控（及可选辅助功能）权限。"
+      },
+      "knownLimits": {
+        "en": "No downloadable .dmg/.app binary is attached on GitHub Releases (build from source only); macOS-only; cannot change other apps' shortcuts; optional local Ollama explanation only connects to loopback.",
+        "zh": "GitHub Releases 暂未提供预编译 .dmg/.app 安装包（仅支持源码构建）；仅支持 macOS；不修改其他应用热键。"
+      },
+      "stack": ["Swift 6", "macOS 14+", "Carbon", "SQLite", "Xcode 16"],
+      "runCommand": "swift build && ./Scripts/build-app.sh",
+      "defaultPort": null,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license; no third-party code vendored.", "zh": "MIT 许可；未内嵌第三方代码。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/ShortcutSense",
+        "repo": "AIMetaPhD/ShortcutSense",
+        "branch": "main",
+        "commitSha": "a95ed126471a10e7fd22eae772b4f8b16a2da0c6",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "url": "https://github.com/AIMetaPhD/ShortcutSense/tags",
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Source Build Guide", "zh": "源码构建指南" },
+          "url": "https://github.com/AIMetaPhD/ShortcutSense#build"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/ShortcutSense"
+          }
+        ]
+      },
+      "media": {
+        "kind": "text-dossier",
+        "src": null,
+        "width": null,
+        "height": null,
+        "alt": { "en": "Privacy model and source build specification for ShortcutSense (no public screenshot in repo)", "zh": "ShortcutSense 隐私模型与源码构建档案（仓库暂无公开截图）" },
+        "caption": { "en": "No public app screenshot is committed; showing verified privacy contract and release-check status.", "zh": "仓库未附公开截图，此处展示核查后的隐私边界与构建信息，不提供虚假安装包链接。" },
+        "attribution": "AIMetaPhD/ShortcutSense README & acceptance-status.md",
+        "license": "MIT"
+      },
+      "tags": ["macos", "swift", "hotkey", "privacy", "menu-bar", "native"]
+    },
+    {
+      "id": "muse-invite-hub",
+      "archiveNumber": "09",
+      "name": { "en": "Muse Invite Hub", "zh": "Muse 邀请码分享平台" },
+      "repoName": null,
+      "emoji": "🎟️",
+      "profileSection": "for-people",
+      "featuredOrder": null,
+      "tasks": ["community-learning"],
+      "artifactType": "online-service",
+      "runMode": "online-web",
+      "stage": "live-site",
+      "shortSummary": {
+        "en": "Live community board for sharing Muse invite codes and sorting them by user-reported redemption likelihood.",
+        "zh": "在线社区互助站点：发布、标记 Muse 邀请码并按“能用”反馈概率排序。"
+      },
+      "problem": {
+        "en": "Publicly pasted invite codes expire quickly, leaving visitors guessing which posted code still has remaining uses.",
+        "zh": "社交平台散落的邀请码很快被用完，访客很难判断哪些分享码仍然有效。"
+      },
+      "audience": {
+        "en": "General visitors looking for or sharing community-submitted Muse invite codes directly in the browser.",
+        "zh": "希望直接通过浏览器查找或分享社区 Muse 邀请码的普通访客。"
+      },
+      "whatItDoes": {
+        "en": "Renders an instant web board on Cloudflare Pages where visitors copy posted codes, mark whether a code worked or failed, and submit codes back to the community list.",
+        "zh": "无需安装，打开网页即可复制候选邀请码、点击“能用 / 用不了”实时反馈状态，并可向列表补充新码。"
+      },
+      "stageNote": {
+        "en": "Live external website verified HTTP 200 on 2026-11-26. Source repository and software license are not publicly exposed on the site.",
+        "zh": "外部在线网站（2026-11-26 核查 HTTP 200 可访问）。站内未公开链接源码仓库与开源许可证。"
+      },
+      "platformRequirements": {
+        "en": "Any modern web browser with internet access; no local setup.",
+        "zh": "任意联网的现代浏览器即可直接打开，无需本机安装。"
+      },
+      "knownLimits": {
+        "en": "Community-submitted codes are not guaranteed valid; not affiliated with Meta; public source repository and license could not be verified from the live endpoint.",
+        "zh": "不保证社区提交的邀请码必然可用；与 Meta 官方无关联；未公开源码仓库与许可证声明。"
+      },
+      "stack": ["Cloudflare Pages", "Web App"],
+      "runCommand": null,
+      "defaultPort": null,
+      "license": {
+        "spdx": "Unverified",
+        "note": { "en": "No public repository or license file confirmed for this external site.", "zh": "外部在线站点，暂未确认公开源码仓库与许可证文件。" }
+      },
+      "source": {
+        "url": "https://muse-invite-hub.pages.dev/",
+        "repo": null,
+        "branch": null,
+        "commitSha": null,
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "open-website",
+          "label": { "en": "Open Website", "zh": "打开网站" },
+          "url": "https://muse-invite-hub.pages.dev/"
+        },
+        "secondary": []
+      },
+      "media": {
+        "kind": "live-capture",
+        "src": "/media/muse-invite-hub-live.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": { "en": "Live capture of Muse Invite Hub community board on muse-invite-hub.pages.dev", "zh": "muse-invite-hub.pages.dev 在线社区页面实测截图" },
+        "caption": { "en": "Live site capture taken 2026-11-26; community codes and counts update dynamically.", "zh": "2026-11-26 访问线上网页截取；页面中的社区邀请码及可用计数会实时变化。" },
+        "attribution": "Live capture of https://muse-invite-hub.pages.dev/ (2026-11-26)",
+        "license": "External live site snapshot"
+      },
+      "tags": ["community", "web", "invite-codes", "cloudflare-pages"]
+    },
+    {
+      "id": "relaydesk",
+      "archiveNumber": "10",
+      "name": { "en": "relaydesk", "zh": "relaydesk" },
+      "repoName": "relaydesk",
+      "emoji": "🧰",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["agent-collab"],
+      "artifactType": "demo",
+      "runMode": "local-service",
+      "stage": "archived",
+      "shortSummary": {
+        "en": "Archived experimental demo: phone/browser UI + outbound-only Node.js worker writing capability results into one JSON case ledger.",
+        "zh": "已归档的实验性 Demo：手机/浏览器发起调试请求，任意 OS 上的出站 Worker 执行并返回同一份 JSON 案件台账。"
+      },
+      "problem": {
+        "en": "Inspecting files or binary tools from a mobile browser usually forces mesh VPN setup or OS-specific bridges.",
+        "zh": "在手机端查看电脑上的文件检查或二进制探针结果，常被 Tailscale 组网或系统平台限制卡住。"
+      },
+      "audience": {
+        "en": "Developers studying minimal outbound-only capability routing and JSON evidence ledgers in Node.js 22+.",
+        "zh": "参考学习极简出站能力路由与单文件 JSON 证据台账架构的开发者。"
+      },
+      "whatItDoes": {
+        "en": "Runs a single-process Node.js relay + worker demo (7331) with long-poll dispatch, SSE updates, stdio MCP mode, and 5 small inspection capabilities (file.kind, file.hash, tool.probe, binary.strings, binary.objdump).",
+        "zh": "通过 Node.js 22+ 单进程运行 Relay 与出站 Worker（默认端口 7331），支持长轮询派发、SSE 更新、MCP 接入与 file.kind/hash/tool.probe 等 5 个演示能力。"
+      },
+      "stageNote": {
+        "en": "Archived GitHub repository (archived: true, last commit 2026-10-18). Thirteen Node built-in tests pass; intentionally kept as a minimal reference demo.",
+        "zh": "GitHub 仓库已明确标记 Archived（最后提交 2026-10-18），内置 13 项测试，作为轻量实验 Demo 归档保留。"
+      },
+      "platformRequirements": {
+        "en": "Node.js 22+ on the relay/worker host and a browser on the viewing device.",
+        "zh": "Relay/Worker 主机需 Node.js 22+，浏览端仅需现代浏览器。"
+      },
+      "knownLimits": {
+        "en": "Archived demo; no TLS termination (must sit behind reverse proxy/tunnel on untrusted LANs), no RBAC, no worker crash lease recovery, and does not bundle decompilers.",
+        "zh": "已停止积极维护的归档 Demo；无内置 TLS 与 RBAC 权限隔离，无 Worker 断线续约恢复机制。"
+      },
+      "stack": ["Node.js 22+", "SSE", "JSON Ledger", "MCP stdio"],
+      "runCommand": "node bin/relaydesk.mjs demo",
+      "defaultPort": 7331,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license.", "zh": "MIT 许可。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/relaydesk",
+        "repo": "AIMetaPhD/relaydesk",
+        "branch": "main",
+        "commitSha": "b1477cb8953ffa5d29c15224d423f2c15b257f7e",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "view-source",
+          "label": { "en": "View Archived Source", "zh": "查看归档源码" },
+          "url": "https://github.com/AIMetaPhD/relaydesk"
+        },
+        "secondary": [
+          {
+            "kind": "local-guide",
+            "label": { "en": "Demo Quickstart", "zh": "Demo 运行说明" },
+            "url": "https://github.com/AIMetaPhD/relaydesk#quick-start"
+          }
+        ]
+      },
+      "media": {
+        "kind": "text-dossier",
+        "src": null,
+        "width": null,
+        "height": null,
+        "alt": { "en": "Architecture dossier for archived relaydesk demo", "zh": "relaydesk 已归档 Demo 的架构文字档案" },
+        "caption": { "en": "Archived experimental demo without committed UI screenshots; documented via verified README architecture and shipped capability list.", "zh": "已归档实验 Demo，仓库未提供截图；页面展示经核查的架构图与实际已实现能力表。" },
+        "attribution": "AIMetaPhD/relaydesk README",
+        "license": "MIT"
+      },
+      "tags": ["demo", "archived", "relay", "debug", "mcp", "nodejs"]
+    },
+    {
+      "id": "awesome-chatgpt-chinese",
+      "archiveNumber": "11",
+      "name": { "en": "Awesome ChatGPT Chinese", "zh": "Awesome ChatGPT Chinese" },
+      "repoName": "Awesome-ChatGPT-Chinese",
+      "emoji": "💬",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["community-learning"],
+      "artifactType": "reference-list",
+      "runMode": "docs-reference",
+      "stage": "reference",
+      "shortSummary": {
+        "en": "Historical Chinese-language ChatGPT resource repository (tutorials, browser extensions, editors, and papers; last commit 2023-11-08).",
+        "zh": "早期整理的 ChatGPT 中文教程、插件、编辑器与论文资料仓库（最后提交停留在 2023-11-08）。"
+      },
+      "problem": {
+        "en": "Early Chinese developers needed a single organized index of 2023 ChatGPT tutorials, IDE plugins, and open-source tools.",
+        "zh": "为中文开发者与学习者集中索引 2023 年期间的 ChatGPT 教程、浏览器扩展与桌面工具。"
+      },
+      "audience": {
+        "en": "Readers browsing historical 2023 ChatGPT links and references directly on GitHub.",
+        "zh": "希望查阅 2023 年时期 ChatGPT 中文工具索引与参考资料的读者。"
+      },
+      "whatItDoes": {
+        "en": "Curates categorized Markdown links across browser extensions, desktop clients, IDE plugins, bots, and reading notes inside GitHub.",
+        "zh": "以静态 Markdown 目录形式分类整理浏览器扩充插件、桌面客户端、编辑器集成与早期学习资料。"
+      },
+      "stageNote": {
+        "en": "Static reference archive (last commit 4852ce3 on 2023-11-08). Not runnable software and not actively maintained despite legacy 2023 README wording.",
+        "zh": "静态资料归档（最后提交为 2023-11-08）；虽旧版 README 曾写“持续更新”，实际已长期未更新且非可运行软件。"
+      },
+      "platformRequirements": {
+        "en": "Web browser to read Markdown documents on GitHub.",
+        "zh": "浏览器访问 GitHub 阅读即可，无本地运行环境要求。"
+      },
+      "knownLimits": {
+        "en": "Many third-party 2023 external links may be outdated or deprecated; not runnable software; not continuously updated.",
+        "zh": "部分 2023 年外部第三方链接可能已失效或变更；非软件程序，也未继续维护。"
+      },
+      "stack": ["Markdown"],
+      "runCommand": null,
+      "defaultPort": null,
+      "license": {
+        "spdx": "MIT",
+        "note": { "en": "MIT license.", "zh": "MIT 许可。" }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/Awesome-ChatGPT-Chinese",
+        "repo": "AIMetaPhD/Awesome-ChatGPT-Chinese",
+        "branch": "main",
+        "commitSha": "4852ce3980993f6ac76e3af43faa5ce9207fd7fe",
+        "checkedAt": "2026-11-26"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "browse-repo",
+          "label": { "en": "Browse Repository", "zh": "浏览资料库" },
+          "url": "https://github.com/AIMetaPhD/Awesome-ChatGPT-Chinese"
+        },
+        "secondary": []
+      },
+      "media": {
+        "kind": "text-dossier",
+        "src": null,
+        "width": null,
+        "height": null,
+        "alt": { "en": "Archive reference record for Awesome ChatGPT Chinese (2023)", "zh": "Awesome ChatGPT Chinese 静态资料档案记录" },
+        "caption": { "en": "Presented as a static archive record; legacy promotional QR/banner images from 2023 are omitted.", "zh": "以静态档案方式展示，刻意省略 2023 年旧仓库中的推广/二维码配图。" },
+        "attribution": "AIMetaPhD/Awesome-ChatGPT-Chinese README",
+        "license": "MIT"
+      },
+      "tags": ["awesome-list", "reference", "markdown", "chinese", "2023"]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+---
+import ArchiveMediaFrame from './ArchiveMediaFrame.astro';
+import { t } from '../lib/i18n';
+import {
+  getFeaturedProjects,
+  getRunModeLabel,
+  getStageLabel,
+  getTaskLabel,
+  routeForLocale,
+  type Locale,
+} from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const featured = getFeaturedProjects();
+---
+
+<section class="bench" aria-labelledby="bench-title" data-specimen-bench>
+  <div class="bench-sidebar">
+    <div class="bench-header">
+      <p class="eyebrow" id="bench-title">{ui.benchTitle}</p>
+      <p class="bench-hint">{ui.benchHint}</p>
+    </div>
+
+    <div class="specimen-list" role="tablist" aria-label={ui.benchTitle}>
+      {featured.map((project, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${project.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${project.id}`}
+          tabindex={idx === 0 ? 0 : -1}
+          class:list={['specimen-tab', { 'is-active': idx === 0 }]}
+          data-specimen-tab={project.id}
+        >
+          <span class="specimen-tab-head">
+            <span class="mono specimen-num">№ {project.archiveNumber}</span>
+            <span class={`badge badge--${project.stage}`}>{getStageLabel(project.stage, locale)}</span>
+          </span>
+          <span class="specimen-tab-name">{project.name[locale]}</span>
+          <span class="specimen-tab-task">{project.tasks.map((taskId) => getTaskLabel(taskId, locale)).join(' · ')}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="bench-stage">
+    {featured.map((project, idx) => (
+      <article
+        role="tabpanel"
+        id={`panel-${project.id}`}
+        aria-labelledby={`tab-${project.id}`}
+        class:list={['specimen-panel', { 'is-active': idx === 0 }]}
+        data-specimen-panel={project.id}
+        hidden={idx !== 0}
+      >
+        <ArchiveMediaFrame project={project} locale={locale} eager={idx === 0} />
+
+        <div class="specimen-body">
+          <div class="specimen-meta-row">
+            <span class="badge">{ui.artifactLabels[project.artifactType]}</span>
+            <span class="badge">{getRunModeLabel(project.runMode, locale)}</span>
+            <span class="mono specimen-lic">{project.license.spdx}</span>
+          </div>
+
+          <h2 class="specimen-title">
+            <span class="mono specimen-title-num">{project.archiveNumber} /</span> {project.name[locale]}
+            {project.repoName && project.repoName !== project.name.en && (
+              <span class="mono specimen-repo-slug">({project.repoName})</span>
+            )}
+          </h2>
+
+          <p class="specimen-summary">{project.shortSummary[locale]}</p>
+
+          <p class="specimen-limit">
+            <strong>{ui.dossierLimits}:</strong> {project.knownLimits[locale]}
+          </p>
+
+          <div class="specimen-actions">
+            <a href={routeForLocale(locale, `projects/${project.id}/`)} class="btn btn-primary">
+              {ui.benchInspect} →
+            </a>
+            <a
+              href={project.ctas.primary.url}
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.ctas.primary.label[locale]}
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-specimen-bench]');
+    if (!root) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-specimen-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-specimen-panel]'));
+
+    function activate(targetId, focusTab) {
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute('data-specimen-tab') === targetId;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        if (active && focusTab) {
+          tab.focus();
+        }
+      });
+
+      panels.forEach(function (panel) {
+        var active = panel.getAttribute('data-specimen-panel') === targetId;
+        panel.classList.toggle('is-active', active);
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activate(tab.getAttribute('data-specimen-tab'), false);
+      });
+
+      tab.addEventListener('keydown', function (event) {
+        var nextIndex = null;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          activate(tabs[nextIndex].getAttribute('data-specimen-tab'), true);
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .bench {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.35fr);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--ground-surface);
+    overflow: hidden;
+  }
+
+  .bench-sidebar,
+  .bench-stage,
+  .specimen-panel {
+    min-width: 0;
+  }
+
+  .bench-sidebar {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: var(--ground);
+  }
+
+  .bench-header {
+    padding: 1.125rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bench-hint {
+    margin-top: 0.45rem;
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .specimen-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .specimen-tab {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.125rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 84px;
+    color: var(--ink);
+    border-left: 4px solid transparent;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+
+  .specimen-tab:last-child {
+    border-bottom: 0;
+  }
+
+  .specimen-tab:hover {
+    background: var(--ground-alt);
+  }
+
+  .specimen-tab.is-active {
+    background: var(--ground-surface);
+    border-left-color: var(--accent);
+  }
+
+  .specimen-tab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .specimen-num {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .specimen-tab-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .specimen-tab-task {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+  }
+
+  .bench-stage {
+    padding: 1rem 1.125rem;
+    background: var(--ground-surface);
+  }
+
+  .bench-stage :global(.media-viewport) {
+    max-height: 330px;
+  }
+
+  .specimen-panel {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .specimen-panel[hidden] {
+    display: none;
+  }
+
+  /* When JS is disabled, display all 3 featured specimen panels stacked cleanly */
+  :global(html.no-js) .specimen-panel[hidden] {
+    display: grid !important;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .specimen-body {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .specimen-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .specimen-lic {
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+
+  .specimen-title {
+    font-size: 1.375rem;
+  }
+
+  .specimen-title-num {
+    color: var(--accent);
+    font-size: 1rem;
+    vertical-align: middle;
+  }
+
+  .specimen-repo-slug {
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  .specimen-summary {
+    color: var(--ink);
+    font-size: var(--text-body);
+  }
+
+  .specimen-limit {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    background: var(--ground);
+    border-left: 3px solid var(--border-strong);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .specimen-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 960px) {
+    .bench {
+      grid-template-columns: 1fr;
+    }
+
+    .bench-sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>

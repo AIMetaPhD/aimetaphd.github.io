@@ -1,0 +1,722 @@
+---
+import ArchiveMediaFrame from './ArchiveMediaFrame.astro';
+import { t } from '../lib/i18n';
+import {
+  catalog,
+  getRunModeLabel,
+  getStageLabel,
+  getTaskLabel,
+  routeForLocale,
+  type Locale,
+} from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const totalCount = catalog.projects.length;
+const initialShowing = ui.resultsShowing
+  .replace('{count}', String(totalCount))
+  .replace('{total}', String(totalCount));
+const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
+---
+
+<section class="directory-section container" data-directory-root data-locale={locale} data-total={totalCount} data-showing-template={ui.resultsShowing}>
+  <header class="directory-header">
+    <p class="eyebrow">{ui.heroEyebrow}</p>
+    <h1 class="directory-title">{ui.directoryTitle}</h1>
+    <p class="directory-lead">{ui.directoryLead}</p>
+  </header>
+
+  <noscript>
+    <div class="no-js-notice" role="status">
+      <p>{noJsText}</p>
+    </div>
+  </noscript>
+
+  <div class="no-js-only no-js-notice" aria-hidden="true">
+    <p>{noJsText}</p>
+  </div>
+
+  <div class="controls-panel js-only-controls" aria-label={locale === 'zh' ? '目录搜索与筛选' : 'Directory search and filters'}>
+    <div class="controls-top">
+      <div class="search-field">
+        <label for="dir-search" class="field-label">{ui.searchLabel}</label>
+        <div class="search-input-wrap">
+          <input
+            id="dir-search"
+            type="search"
+            class="search-input"
+            placeholder={ui.searchPlaceholder}
+            autocomplete="off"
+            data-filter-search
+          />
+          <button
+            type="button"
+            class="btn btn-ghost clear-search-btn"
+            data-clear-search
+            aria-label={locale === 'zh' ? '清空搜索词' : 'Clear search keyword'}
+            hidden
+          >
+            ×
+          </button>
+        </div>
+      </div>
+
+      <div class="select-group">
+        <div class="select-field">
+          <label for="dir-mode" class="field-label">{ui.modeFilterLabel}</label>
+          <select id="dir-mode" class="filter-select" data-filter-mode>
+            <option value="all">{ui.filterAll}</option>
+            {catalog.runModes.map((mode) => (
+              <option value={mode.id}>{mode.label[locale]}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="select-field">
+          <label for="dir-stage" class="field-label">{ui.stageFilterLabel}</label>
+          <select id="dir-stage" class="filter-select" data-filter-stage>
+            <option value="all">{ui.filterAll}</option>
+            {catalog.stages.map((stage) => (
+              <option value={stage.id}>{stage.label[locale]}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-filter-row" role="group" aria-label={ui.taskFilterLabel}>
+      <span class="field-label task-row-label">{ui.taskFilterLabel}:</span>
+      <div class="task-pills">
+        <button type="button" class="task-pill is-active" data-filter-task="all" aria-pressed="true">
+          {ui.filterAll} ({totalCount})
+        </button>
+        {catalog.tasks.map((task) => {
+          const count = catalog.projects.filter((p) => p.tasks.includes(task.id)).length;
+          return (
+            <button type="button" class="task-pill" data-filter-task={task.id} aria-pressed="false">
+              {task.label[locale]} ({count})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="controls-status-bar">
+      <p class="mono results-counter" role="status" aria-live="polite" data-results-counter>
+        {initialShowing}
+      </p>
+      <button type="button" class="btn btn-ghost" data-clear-all hidden>
+        {ui.clearFilters}
+      </button>
+    </div>
+  </div>
+
+  <div class="directory-grid" data-directory-grid>
+    {catalog.projects.map((project) => {
+      const searchCorpus = [
+        project.id,
+        project.archiveNumber,
+        project.repoName || '',
+        project.name.en,
+        project.name.zh,
+        project.shortSummary.en,
+        project.shortSummary.zh,
+        project.problem.en,
+        project.problem.zh,
+        project.whatItDoes.en,
+        project.whatItDoes.zh,
+        ...project.stack,
+        ...project.tags,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return (
+        <article
+          class="dir-card"
+          data-dir-card
+          data-project-id={project.id}
+          data-tasks={project.tasks.join(',')}
+          data-mode={project.runMode}
+          data-stage={project.stage}
+          data-corpus={searchCorpus}
+        >
+          <ArchiveMediaFrame project={project} locale={locale} compact={true} />
+
+          <div class="dir-card-body">
+            <div class="dir-badges">
+              <span class={`badge badge--${project.stage}`}>{getStageLabel(project.stage, locale)}</span>
+              <span class="badge">{ui.artifactLabels[project.artifactType]}</span>
+              <span class="badge">{getRunModeLabel(project.runMode, locale)}</span>
+            </div>
+
+            <h2 class="dir-card-title">
+              <a href={routeForLocale(locale, `projects/${project.id}/`)} data-dossier-link>
+                {project.name[locale]}
+              </a>
+              {project.repoName && project.repoName !== project.name.en && (
+                <span class="mono dir-repo-note">({project.repoName})</span>
+              )}
+            </h2>
+
+            <p class="dir-card-summary">{project.shortSummary[locale]}</p>
+
+            <div class="dir-task-tags">
+              {project.tasks.map((taskId) => (
+                <span class="task-tag">{getTaskLabel(taskId, locale)}</span>
+              ))}
+            </div>
+
+            <p class="dir-card-platform">
+              <strong class="mono">{ui.dossierLicense}: {project.license.spdx}</strong>
+              {project.runCommand && (
+                <span> · <code class="mono">{project.runCommand}</code></span>
+              )}
+            </p>
+
+            <div class="dir-card-actions">
+              <a
+                href={routeForLocale(locale, `projects/${project.id}/`)}
+                class="btn btn-primary"
+                data-dossier-link
+              >
+                {ui.benchInspect} →
+              </a>
+              <a
+                href={project.ctas.primary.url}
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.ctas.primary.label[locale]}
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="empty-state" data-empty-state hidden role="status">
+    <h2 class="empty-title">{ui.emptyTitle}</h2>
+    <p class="empty-body">{ui.emptyBody}</p>
+    <button type="button" class="btn btn-primary" data-empty-reset>
+      {ui.emptyReset}
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-directory-root]');
+    if (!root) return;
+
+    var locale = root.getAttribute('data-locale') || 'en';
+    var total = Number(root.getAttribute('data-total') || '0');
+    var showingTemplate = root.getAttribute('data-showing-template') || 'Showing {count} of {total}';
+    var storageKey = 'gallery:dirState:' + locale;
+
+    var searchInput = root.querySelector('[data-filter-search]');
+    var clearSearchBtn = root.querySelector('[data-clear-search]');
+    var modeSelect = root.querySelector('[data-filter-mode]');
+    var stageSelect = root.querySelector('[data-filter-stage]');
+    var taskPills = Array.prototype.slice.call(root.querySelectorAll('[data-filter-task]'));
+    var clearAllBtn = root.querySelector('[data-clear-all]');
+    var emptyResetBtn = root.querySelector('[data-empty-reset]');
+    var counterEl = root.querySelector('[data-results-counter]');
+    var emptyStateEl = root.querySelector('[data-empty-state]');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-dir-card]'));
+    var dossierLinks = Array.prototype.slice.call(root.querySelectorAll('[data-dossier-link]'));
+
+    var currentTask = 'all';
+
+    function readUrlState() {
+      var params = new URLSearchParams(window.location.search);
+      return {
+        q: params.get('q') || '',
+        task: params.get('task') || 'all',
+        mode: params.get('mode') || 'all',
+        stage: params.get('stage') || 'all',
+      };
+    }
+
+    function writeUrlState(state) {
+      var url = new URL(window.location.href);
+      if (state.q) url.searchParams.set('q', state.q);
+      else url.searchParams.delete('q');
+
+      if (state.task && state.task !== 'all') url.searchParams.set('task', state.task);
+      else url.searchParams.delete('task');
+
+      if (state.mode && state.mode !== 'all') url.searchParams.set('mode', state.mode);
+      else url.searchParams.delete('mode');
+
+      if (state.stage && state.stage !== 'all') url.searchParams.set('stage', state.stage);
+      else url.searchParams.delete('stage');
+
+      window.history.replaceState({}, '', url.toString());
+      window.dispatchEvent(new CustomEvent('gallery:urlchange'));
+    }
+
+    function syncInputsFromState(state) {
+      currentTask = state.task;
+      if (searchInput) searchInput.value = state.q;
+      if (modeSelect) modeSelect.value = state.mode;
+      if (stageSelect) stageSelect.value = state.stage;
+      taskPills.forEach(function (pill) {
+        var active = pill.getAttribute('data-filter-task') === currentTask;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function currentStateFromInputs() {
+      return {
+        q: searchInput ? searchInput.value.trim() : '',
+        task: currentTask || 'all',
+        mode: modeSelect ? modeSelect.value : 'all',
+        stage: stageSelect ? stageSelect.value : 'all',
+      };
+    }
+
+    function applyFilter(pushUrl) {
+      var state = currentStateFromInputs();
+      var qLower = state.q.toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var tasks = (card.getAttribute('data-tasks') || '').split(',');
+        var mode = card.getAttribute('data-mode') || '';
+        var stage = card.getAttribute('data-stage') || '';
+        var corpus = card.getAttribute('data-corpus') || '';
+
+        var matchTask = state.task === 'all' || tasks.indexOf(state.task) !== -1;
+        var matchMode = state.mode === 'all' || mode === state.mode;
+        var matchStage = state.stage === 'all' || stage === state.stage;
+        var matchQuery = !qLower || corpus.indexOf(qLower) !== -1;
+
+        var show = matchTask && matchMode && matchStage && matchQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (counterEl) {
+        counterEl.textContent = showingTemplate
+          .replace('{count}', String(visible))
+          .replace('{total}', String(total));
+      }
+
+      var hasActiveFilters =
+        Boolean(state.q) ||
+        state.task !== 'all' ||
+        state.mode !== 'all' ||
+        state.stage !== 'all';
+
+      if (clearSearchBtn) clearSearchBtn.hidden = !state.q;
+      if (clearAllBtn) clearAllBtn.hidden = !hasActiveFilters;
+      if (emptyStateEl) emptyStateEl.hidden = visible > 0;
+
+      if (pushUrl) {
+        writeUrlState(state);
+      }
+
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({
+          search: window.location.search,
+          scrollY: window.scrollY,
+        }));
+      } catch (_) {}
+    }
+
+    function resetAll() {
+      syncInputsFromState({ q: '', task: 'all', mode: 'all', stage: 'all' });
+      applyFilter(true);
+    }
+
+    var searchTimer = null;
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          applyFilter(true);
+        }, 80);
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchInput.value) {
+          e.preventDefault();
+          searchInput.value = '';
+          applyFilter(true);
+        }
+      });
+    }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', function () {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        applyFilter(true);
+      });
+    }
+
+    if (modeSelect) {
+      modeSelect.addEventListener('change', function () {
+        applyFilter(true);
+      });
+    }
+
+    if (stageSelect) {
+      stageSelect.addEventListener('change', function () {
+        applyFilter(true);
+      });
+    }
+
+    taskPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        currentTask = pill.getAttribute('data-filter-task') || 'all';
+        taskPills.forEach(function (p) {
+          var active = p === pill;
+          p.classList.toggle('is-active', active);
+          p.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyFilter(true);
+      });
+    });
+
+    if (clearAllBtn) clearAllBtn.addEventListener('click', resetAll);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+    dossierLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify({
+            search: window.location.search,
+            scrollY: window.scrollY,
+            restoreScroll: true,
+          }));
+        } catch (_) {}
+      });
+    });
+
+    function initFromUrlAndRestoreScroll() {
+      var initial = readUrlState();
+      syncInputsFromState(initial);
+      applyFilter(false);
+      window.dispatchEvent(new CustomEvent('gallery:urlchange'));
+
+      try {
+        var raw = sessionStorage.getItem(storageKey);
+        if (raw) {
+          var saved = JSON.parse(raw);
+          if (saved && saved.restoreScroll && typeof saved.scrollY === 'number') {
+            saved.restoreScroll = false;
+            sessionStorage.setItem(storageKey, JSON.stringify(saved));
+            window.requestAnimationFrame(function () {
+              window.scrollTo(0, saved.scrollY);
+            });
+          }
+        }
+      } catch (_) {}
+    }
+
+    initFromUrlAndRestoreScroll();
+    window.addEventListener('popstate', initFromUrlAndRestoreScroll);
+    window.addEventListener('pageshow', initFromUrlAndRestoreScroll);
+  })();
+</script>
+
+<style>
+  .directory-section {
+    padding-block: 2rem 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .directory-section > *,
+  .controls-panel > *,
+  .dir-card {
+    min-width: 0;
+  }
+
+  .directory-header {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 780px;
+  }
+
+  .directory-title {
+    font-size: var(--text-hero);
+  }
+
+  .directory-lead {
+    color: var(--ink-muted);
+  }
+
+  .no-js-notice {
+    padding: 0.875rem 1rem;
+    background: var(--stage-candidate-bg);
+    color: var(--stage-candidate-fg);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: var(--text-small);
+  }
+
+  .controls-panel {
+    background: var(--ground-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.125rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .controls-top {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.4fr) minmax(260px, 1fr);
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .field-label {
+    display: block;
+    font-size: var(--text-small);
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+    color: var(--ink);
+  }
+
+  .search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 2.75rem 0.5rem 0.875rem;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+  }
+
+  .clear-search-btn {
+    position: absolute;
+    right: 0.125rem;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0;
+    font-size: 1.25rem;
+    border-color: transparent;
+  }
+
+  .select-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+  }
+
+  .task-filter-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .task-row-label {
+    margin-bottom: 0;
+  }
+
+  .task-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .task-pill {
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 600;
+    background: var(--ground);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .task-pill:hover {
+    background: var(--ground-alt);
+  }
+
+  .task-pill.is-active {
+    background: var(--ink);
+    color: var(--ground-surface);
+    border-color: var(--ink);
+  }
+
+  .controls-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .results-counter {
+    color: var(--ink-muted);
+  }
+
+  .directory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .dir-card {
+    background: var(--ground-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .dir-card[hidden] {
+    display: none;
+  }
+
+  .dir-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    flex: 1;
+  }
+
+  .dir-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .dir-card-title {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .dir-card-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .dir-card-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .dir-repo-note {
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+    font-weight: 400;
+    margin-left: 0.25rem;
+  }
+
+  .dir-card-summary {
+    color: var(--ink-muted);
+    font-size: var(--text-body);
+  }
+
+  .dir-task-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .task-tag {
+    font-size: 0.75rem;
+    padding: 0.1875rem 0.5rem;
+    background: var(--ground);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--ink-muted);
+  }
+
+  .dir-card-platform {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    word-break: break-word;
+  }
+
+  .dir-card-actions {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .empty-state {
+    background: var(--ground-surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 6px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .empty-state[hidden] {
+    display: none;
+  }
+
+  .empty-title {
+    font-size: var(--text-h2);
+  }
+
+  .empty-body {
+    color: var(--ink-muted);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 900px) {
+    .controls-top,
+    .directory-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .select-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

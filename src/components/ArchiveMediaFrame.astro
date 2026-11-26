@@ -1,0 +1,184 @@
+---
+import { t } from '../lib/i18n';
+import {
+  getRunModeLabel,
+  getStageLabel,
+  withBase,
+  type Locale,
+  type Project,
+} from '../lib/catalog';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  compact?: boolean;
+  eager?: boolean;
+}
+
+const { project, locale, compact = false, eager = false } = Astro.props;
+const ui = t(locale);
+const mediaKindLabel = ui.mediaKindLabels[project.media.kind];
+---
+
+<figure class:list={['media-frame', { 'media-frame--compact': compact }]}>
+  <div class="media-bar">
+    <span class="mono">№ {project.archiveNumber}</span>
+    <span class="media-kind-pill">{mediaKindLabel}</span>
+  </div>
+
+  {project.media.src && project.media.width && project.media.height ? (
+    <div class="media-viewport">
+      <img
+        src={withBase(project.media.src)}
+        width={project.media.width}
+        height={project.media.height}
+        alt={project.media.alt[locale]}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
+  ) : (
+    <div class="dossier-plate">
+      <div class="dossier-plate-top">
+        <span class="mono">{ui.artifactLabels[project.artifactType]}</span>
+        <span class="badge badge--archived">{getStageLabel(project.stage, locale)}</span>
+      </div>
+      <div class="dossier-plate-title">{project.name[locale]}</div>
+      <dl class="dossier-specs">
+        <div>
+          <dt>{ui.modeFilterLabel}</dt>
+          <dd>{getRunModeLabel(project.runMode, locale)}</dd>
+        </div>
+        <div>
+          <dt>{ui.dossierLicense}</dt>
+          <dd class="mono">{project.license.spdx}</dd>
+        </div>
+        {project.runCommand && (
+          <div class="spec-cmd">
+            <dt>{ui.dossierRunCmd}</dt>
+            <dd><code class="mono">{project.runCommand}</code></dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  )}
+
+  {!compact && (
+    <figcaption class="media-caption">
+      <span>{project.media.caption[locale]}</span>
+      <span class="mono media-attr">{project.media.attribution} · {project.media.license}</span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .media-frame {
+    margin: 0;
+    background: var(--ground-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .media-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--ground-alt);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .media-kind-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .media-viewport {
+    aspect-ratio: 16 / 10;
+    background: #141413;
+    overflow: hidden;
+  }
+
+  .media-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .dossier-plate {
+    padding: 1.25rem;
+    min-height: 220px;
+    background: linear-gradient(180deg, var(--ground-surface) 0%, var(--ground) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.875rem;
+  }
+
+  .media-frame--compact .dossier-plate {
+    aspect-ratio: 16 / 10;
+    justify-content: space-between;
+  }
+
+  .dossier-plate-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .dossier-plate-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .dossier-specs {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.625rem;
+  }
+
+  .dossier-specs dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+
+  .dossier-specs dd {
+    margin: 0.125rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .dossier-specs .spec-cmd {
+    grid-column: 1 / -1;
+  }
+
+  .media-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.625rem 0.75rem;
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+    background: var(--ground-surface);
+  }
+
+  .media-attr {
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import { t } from '../lib/i18n';
+import {
+  catalog,
+  routeForLocale,
+  siteConfig,
+  type Locale,
+} from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const isZh = locale === 'zh';
+---
+
+<article class="about-page container">
+  <header class="about-header">
+    <p class="eyebrow">{ui.reuseEyebrow}</p>
+    <h1>{ui.aboutTitle}</h1>
+    <p class="about-lead">{ui.aboutLead}</p>
+  </header>
+
+  <div class="about-grid">
+    <section class="about-card">
+      <h2>{isZh ? '本地启动（Local Web APP）' : 'Local Web APP Startup'}</h2>
+      <p>
+        {isZh
+          ? '克隆仓库后在项目根目录依次运行以下命令（要求 Node.js >= 22.12）：'
+          : 'Clone the repository and run the following commands from the repository root (Node.js >= 22.12):'}
+      </p>
+      <pre><code class="mono">npm ci
+npm run build
+npm start</code></pre>
+      <p>
+        {isZh
+          ? '默认监听 http://127.0.0.1:4321。构建完成后，本地浏览、搜索、筛选、详情页与真实截图均完全离线运行。如 4321 端口已被占用，可改用：'
+          : 'The built static site is served at http://127.0.0.1:4321 and works offline after build. If port 4321 is busy, specify another port:'}
+      </p>
+      <pre><code class="mono">npm start -- --port 4322</code></pre>
+    </section>
+
+    <section class="about-card">
+      <h2>{isZh ? '单一内容来源与新增项目' : 'Single Source of Truth & Maintenance'}</h2>
+      <p>
+        {isZh
+          ? `全部 ${catalog.projects.length} 个公开条目的数据均维护在 src/data/catalog.json，并在构建阶段通过 scripts/validate-catalog.mjs 校验 slug 唯一性、媒体文件存在性、Release 产物与按钮一致性。`
+          : `All ${catalog.projects.length} public entries live exclusively in src/data/catalog.json. Running build executes scripts/validate-catalog.mjs to verify unique slugs, local media presence, CTA URLs, and honest release status.`}
+      </p>
+      <p>
+        {isZh
+          ? '生成 GitHub Profile README 候选片段只需运行一条单向命令（不会自动修改其他仓库）：'
+          : 'To regenerate the candidate block for the Profile README from the same catalog:'}
+      </p>
+      <pre><code class="mono">npm run profile:generate</code></pre>
+    </section>
+
+    <section class="about-card">
+      <h2>{isZh ? '开源复用与子路径部署' : 'Forking & Custom Subpath Deployment'}</h2>
+      <p>
+        {isZh
+          ? '如需复用为自己的作品展示站，只需修改 src/config/site.config.json 与 src/data/catalog.json。若部署到用户名下的子路径仓库（例如 https://user.github.io/my-gallery/），可通过环境变量构建与本地预览验证：'
+          : 'Fork this repository and edit src/config/site.config.json plus src/data/catalog.json. When deploying to a project subpath (e.g., https://user.github.io/my-gallery/), set SITE_URL and BASE_PATH:'}
+      </p>
+      <pre><code class="mono">SITE_URL=https://user.github.io BASE_PATH=/my-gallery/ npm run build
+BASE_PATH=/my-gallery/ npm start</code></pre>
+    </section>
+
+    <section class="about-card">
+      <h2>{isZh ? '公开性边界与许可声明' : 'Scope & License Boundaries'}</h2>
+      <p>
+        {isZh
+          ? '本展示站只收录公开仓库与公开在线工具；任何私有或未授权材料均不包含在公开数据与静态产物中。同时，本展馆仅记录各项目的核查状态，不替代各自仓库的独立端到端验收。'
+          : 'This gallery lists only verified public repositories and public endpoints. Listing an item here reflects verified metadata as of ' + catalog.checkedAt + ', not independent end-to-end acceptance of the underlying tool.'}
+      </p>
+      <p>
+        {isZh
+          ? '本展示站自身代码采用 MIT 许可证；内置自托管英文标题字体 Fraunces Variable 采用 SIL OFL 1.1；各收展项目代码与截图保留其原始仓库许可证（例如 AI LaTeX Studio 为 AGPL-3.0）。'
+          : 'Gallery source code is licensed under MIT. Self-hosted Fraunces Variable font files are licensed under SIL OFL 1.1. Linked projects and screenshots retain their respective repository licenses (e.g., AGPL-3.0 for AI LaTeX Studio).'}
+      </p>
+      <div class="about-actions">
+        <a href={routeForLocale(locale, 'directory/')} class="btn btn-primary">{ui.navDirectory} →</a>
+        <a href={siteConfig.links.repoUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          GitHub Repository ↗
+        </a>
+      </div>
+    </section>
+  </div>
+</article>
+
+<style>
+  .about-page {
+    padding-block: 2rem 3rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .about-header {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 780px;
+  }
+
+  .about-header h1 {
+    font-size: var(--text-hero);
+  }
+
+  .about-lead {
+    color: var(--ink-muted);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .about-card {
+    min-width: 0;
+    background: var(--ground-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .about-card h2 {
+    font-size: var(--text-h3);
+  }
+
+  .about-card p {
+    color: var(--ink-muted);
+  }
+
+  .about-card pre {
+    margin: 0;
+    padding: 0.75rem;
+    background: var(--ink);
+    color: var(--ground-surface);
+    border-radius: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 820px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

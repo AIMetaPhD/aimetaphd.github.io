@@ -1,0 +1,73 @@
+/*
+  AIMetaPhD Product Gallery — Archive Index Design Tokens
+  Grounded in reference-driven-web-design discovery + Archive Index direction
+*/
+
+:root {
+  /* ---- Core Surfaces & Ink (WCAG AA+ measured) ---- */
+  --ground: #F6F5F1;           /* Warm archival paper */
+  --ground-surface: #FFFFFF;   /* Crisp specimen sheet */
+  --ground-alt: #ECEAE3;       /* Control & rule tint */
+  --ink: #171716;              /* Primary carbon ink (~15.7:1 on #F6F5F1) */
+  --ink-muted: #52514E;        /* Secondary text (~6.9:1 on #F6F5F1) */
+  --ink-faint: #65635E;        /* Meta/indices (~5.1:1 on #FFFFFF, ~4.7:1 on #F6F5F1) */
+  --accent: #B23A24;           /* Archival vermilion (~5.1:1 on #F6F5F1, ~5.6:1 on #FFFFFF) */
+  --accent-hover: #8F2C1A;
+  --accent-soft: #F9EAE6;
+  --border: #D9D6CE;
+  --border-strong: #B8B3A8;
+  --focus-ring: #B23A24;
+
+  /* Stage semantic tones (neutral-first, distinct labels, readable AA contrast) */
+  --stage-released-bg: #E7F3EC;
+  --stage-released-fg: #185A37;
+  --stage-candidate-bg: #FDF2DC;
+  --stage-candidate-fg: #7A4B00;
+  --stage-archived-bg: #ECEAE3;
+  --stage-archived-fg: #52514E;
+
+  /* ---- Typography (self-hosted Latin display + neutral system sans + real-data mono) ---- */
+  --font-display: 'Fraunces Variable', Georgia, 'Noto Serif SC', 'Songti SC', serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Scale */
+  --text-hero: clamp(2.125rem, 4vw, 3.375rem);     /* 34px @ 390 -> 54px @ 1440 */
+  --text-h2: clamp(1.375rem, 2.1vw, 1.875rem);     /* 22px @ 390 -> 30px @ 1440 */
+  --text-h3: clamp(1.125rem, 1.5vw, 1.3125rem);    /* 18px @ 390 -> 21px @ 1440 */
+  --text-body: 1rem;                               /* 16px floor across viewports */
+  --text-small: 0.875rem;                          /* 14px */
+  --text-meta: 0.8125rem;                          /* 13px */
+
+  /* ---- Grid & Spacing ---- */
+  --container-max: 1320px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --section-pad: clamp(2.5rem, 5vw, 4.25rem);
+
+  /* ---- Motion Ladder ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}
+
+html.reduce-motion {
+  --dur-fast: 0ms;
+  --dur-med: 0ms;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

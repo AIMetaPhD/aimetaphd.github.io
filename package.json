@@ -1,0 +1,33 @@
+{
+  "name": "aimetaphd-product-gallery",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/run-astro.mjs dev --host 127.0.0.1 --port 4321",
+    "build": "node scripts/validate-catalog.mjs && node scripts/run-astro.mjs check && node scripts/run-astro.mjs build",
+    "start": "node scripts/serve-dist.mjs",
+    "preview": "node scripts/serve-dist.mjs",
+    "lint": "eslint .",
+    "typecheck": "node scripts/run-astro.mjs check && tsc --noEmit",
+    "validate:catalog": "node scripts/validate-catalog.mjs",
+    "profile:generate": "node scripts/generate-profile-snippet.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run validate:catalog && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@fontsource-variable/fraunces": "^5.2.9",
+    "@typescript-eslint/parser": "^8.57.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-astro": "^1.6.0",
+    "typescript": "^6.0.2"
+  }
+}
