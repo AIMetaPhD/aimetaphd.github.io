@@ -10,6 +10,7 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,12 +84,13 @@ p {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
   top: -120px;
   z-index: 999;
   background: var(--ink);
   color: var(--ground-surface);
-  padding: 0.75rem 1.125rem;
+  padding: 0.75rem 1.25rem;
   font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;

@@ -141,6 +141,9 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale, 
   if (rel === 'zh' || rel.startsWith('zh/')) {
     rel = rel.replace(/^zh\/?/, '');
   }
+  if (rel === '404.html' || rel === '404/' || rel === '404') {
+    return targetLocale === 'zh' ? withBase('zh/404/', base) : withBase('404.html', base);
+  }
   return routeForLocale(targetLocale, rel, base);
 }
 

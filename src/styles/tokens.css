@@ -15,7 +15,7 @@
   --accent-hover: #8F2C1A;
   --accent-soft: #F9EAE6;
   --border: #D9D6CE;
-  --border-strong: #B8B3A8;
+  --border-strong: #8C887E;
   --focus-ring: #B23A24;
 
   /* Stage semantic tones (neutral-first, distinct labels, readable AA contrast) */
@@ -32,7 +32,7 @@
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Scale */
-  --text-hero: clamp(2.125rem, 4vw, 3.375rem);     /* 34px @ 390 -> 54px @ 1440 */
+  --text-hero: clamp(1.875rem, 3.2vw, 2.75rem);    /* 30px @ 390 -> 44px @ 1440 */
   --text-h2: clamp(1.375rem, 2.1vw, 1.875rem);     /* 22px @ 390 -> 30px @ 1440 */
   --text-h3: clamp(1.125rem, 1.5vw, 1.3125rem);    /* 18px @ 390 -> 21px @ 1440 */
   --text-body: 1rem;                               /* 16px floor across viewports */

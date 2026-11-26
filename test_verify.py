@@ -113,16 +113,21 @@ def run_browser_checks(project_ids: list[str]) -> None:
             page.wait_for_timeout(120)
             assert page.locator('[data-dir-card]:visible').count() == len(project_ids)
 
-            # Filter then open detail page and verify Back restores filter
+            # Filter, scroll down, open detail page and verify Back restores both filter and scrollY
             page.locator("#dir-search").fill("latex")
             page.wait_for_timeout(200)
+            page.evaluate("window.scrollTo(0, 140)")
+            page.wait_for_timeout(100)
             page.locator('[data-dir-card]:visible [data-dossier-link]').first.click()
             page.wait_for_load_state("domcontentloaded")
             assert "/zh/projects/" in page.url
             page.locator('[data-back-directory]').click()
             page.wait_for_load_state("domcontentloaded")
+            page.wait_for_timeout(150)
             assert "/zh/directory/" in page.url
             assert "q=latex" in page.url
+            restored_y = page.evaluate("window.scrollY")
+            assert restored_y >= 100, f"Expected scrollY >= 100 after Back, got {restored_y}"
 
             # Test reduced-motion live toggle
             page.emulate_media(reduced_motion="reduce")

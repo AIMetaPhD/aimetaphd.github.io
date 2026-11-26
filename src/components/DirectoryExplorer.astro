@@ -36,11 +36,7 @@ const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
     </div>
   </noscript>
 
-  <div class="no-js-only no-js-notice" aria-hidden="true">
-    <p>{noJsText}</p>
-  </div>
-
-  <div class="controls-panel js-only-controls" aria-label={locale === 'zh' ? '目录搜索与筛选' : 'Directory search and filters'}>
+  <section class="controls-panel js-only-controls" aria-label={locale === 'zh' ? '目录搜索与筛选' : 'Directory search and filters'}>
     <div class="controls-top">
       <div class="search-field">
         <label for="dir-search" class="field-label">{ui.searchLabel}</label>
@@ -113,7 +109,7 @@ const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
         {ui.clearFilters}
       </button>
     </div>
-  </div>
+  </section>
 
   <div class="directory-grid" data-directory-grid>
     {catalog.projects.map((project) => {
@@ -322,14 +318,13 @@ const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
 
       if (pushUrl) {
         writeUrlState(state);
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify({
+            search: window.location.search,
+            scrollY: window.scrollY,
+          }));
+        } catch (_) {}
       }
-
-      try {
-        sessionStorage.setItem(storageKey, JSON.stringify({
-          search: window.location.search,
-          scrollY: window.scrollY,
-        }));
-      } catch (_) {}
     }
 
     function resetAll() {
@@ -404,24 +399,29 @@ const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
     });
 
     function initFromUrlAndRestoreScroll() {
+      var savedToRestore = null;
+      try {
+        var raw = sessionStorage.getItem(storageKey);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.restoreScroll && typeof parsed.scrollY === 'number') {
+            savedToRestore = parsed.scrollY;
+            parsed.restoreScroll = false;
+            sessionStorage.setItem(storageKey, JSON.stringify(parsed));
+          }
+        }
+      } catch (_) {}
+
       var initial = readUrlState();
       syncInputsFromState(initial);
       applyFilter(false);
       window.dispatchEvent(new CustomEvent('gallery:urlchange'));
 
-      try {
-        var raw = sessionStorage.getItem(storageKey);
-        if (raw) {
-          var saved = JSON.parse(raw);
-          if (saved && saved.restoreScroll && typeof saved.scrollY === 'number') {
-            saved.restoreScroll = false;
-            sessionStorage.setItem(storageKey, JSON.stringify(saved));
-            window.requestAnimationFrame(function () {
-              window.scrollTo(0, saved.scrollY);
-            });
-          }
-        }
-      } catch (_) {}
+      if (savedToRestore !== null) {
+        window.requestAnimationFrame(function () {
+          window.scrollTo({ top: savedToRestore, behavior: 'instant' });
+        });
+      }
     }
 
     initFromUrlAndRestoreScroll();

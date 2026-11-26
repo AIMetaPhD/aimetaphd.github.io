@@ -94,8 +94,7 @@ const isAbout = currentPath.startsWith(aboutHref);
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(246, 245, 241, 0.96);
-    backdrop-filter: blur(8px);
+    background: var(--ground);
     border-bottom: 1px solid var(--border);
   }
 
@@ -150,8 +149,8 @@ const isAbout = currentPath.startsWith(aboutHref);
 
   .brand-sub {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-muted);
   }

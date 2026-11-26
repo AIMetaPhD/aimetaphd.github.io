@@ -160,6 +160,13 @@
             "height": 1740,
             "alt": { "en": "PaperRelay paper card, extracted verifiable numeric facts, and figure extraction view", "zh": "PaperRelay 论文事实核查与插图抽取界面截图" },
             "caption": { "en": "Official repository screenshot (docs/screenshots/02_project.png): verified facts table and figure cards.", "zh": "仓库公开截图（docs/screenshots/02_project.png）：可核查数值事实表与插图抽取视图。" }
+          },
+          {
+            "src": "/media/paperrelay-page.webp",
+            "width": 1280,
+            "height": 1248,
+            "alt": { "en": "PaperRelay deployable static project page preview and approval-gated GitHub Pages publish panel", "zh": "PaperRelay 可部署静态项目主页预览与需批准的 GitHub Pages 发布面板截图" },
+            "caption": { "en": "Official repository screenshot (docs/screenshots/05_page.png): deployable project page preview & Pages gate.", "zh": "仓库公开截图（docs/screenshots/05_page.png）：可部署项目主页预览与 Pages 发布门禁。" }
           }
         ],
         "alt": { "en": "PaperRelay workspace showing PDF upload dropzone and parsed LoRa example paper", "zh": "PaperRelay 工作区截图，显示 PDF 导入区与 LoRa 示例论文" },

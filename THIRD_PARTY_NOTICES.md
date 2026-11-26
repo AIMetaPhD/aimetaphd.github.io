@@ -13,7 +13,7 @@ The MIT License does **not** override or re-license bundled third-party fonts, r
 
 | Asset | Source / Provenance | License / Note |
 |---|---|---|
-| `paperrelay-home.webp`, `paperrelay-project.webp` | `AIMetaPhD/paperrelay` (`docs/screenshots/01_home.png`, `02_project.png`) | MIT repository; uses public `arXiv:2106.09685` LoRa example |
+| `paperrelay-home.webp`, `paperrelay-project.webp`, `paperrelay-page.webp` | `AIMetaPhD/paperrelay` (`docs/screenshots/01_home.png`, `02_project.png`, `05_page.png`) | MIT repository; uses public `arXiv:2106.09685` LoRa example |
 | `paper-familiar-workbench.webp` | `AIMetaPhD/paper-familiar` (`qa/evidence/G4/visual/firefox/demo-workbench.png`) | MIT repository; uses synthetic demo manuscript |
 | `agent-continuity-demo.webp` | Captured locally from `AIMetaPhD/agent-continuity` v0.1.2 (`1d6fcb4`) using built-in `examples/demo-project` (local OS path redacted) | MIT repository |
 | `antigravity-token-lens-demo.webp` | Captured locally from `AIMetaPhD/antigravity-token-dashboard` (`9d3c3df`) using synthetic sample transcripts | MIT repository |
