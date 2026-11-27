@@ -59,7 +59,7 @@ const featured = getFeaturedProjects();
         data-specimen-panel={project.id}
         hidden={idx !== 0}
       >
-        <ArchiveMediaFrame project={project} locale={locale} eager={idx === 0} />
+        <ArchiveMediaFrame project={project} locale={locale} eager={true} />
 
         <div class="specimen-body">
           <div class="specimen-meta-row">
@@ -258,7 +258,7 @@ const featured = getFeaturedProjects();
 
   .bench-stage :global(.media-viewport) {
     aspect-ratio: auto;
-    height: 185px;
+    height: 170px;
   }
 
   .specimen-panel {
