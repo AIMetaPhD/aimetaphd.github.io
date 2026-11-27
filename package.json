@@ -29,5 +29,9 @@
     "eslint": "^10.2.1",
     "eslint-plugin-astro": "^1.6.0",
     "typescript": "^6.0.2"
+  },
+  "overrides": {
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3"
   }
 }
