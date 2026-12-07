@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-07",
   "sourceReadme": {
     "url": "https://github.com/AIMetaPhD/AIMetaPhD/blob/main/README.md",
     "commitSha": "6568c45edd43217c7d2038e3bc7e246ce0e283b0"
@@ -1044,6 +1044,118 @@
         "license": "MIT"
       },
       "tags": ["awesome-list", "reference", "markdown", "chinese", "2023"]
+    },
+    {
+      "id": "agent-studio",
+      "archiveNumber": "12",
+      "name": { "en": "Agent Studio", "zh": "Agent Studio" },
+      "repoName": "agent-studio-oss",
+      "emoji": "🧩",
+      "profileSection": "for-builders",
+      "featuredOrder": null,
+      "tasks": ["agent-collab"],
+      "artifactType": "local-web-app",
+      "runMode": "local-service",
+      "stage": "public-no-release",
+      "shortSummary": {
+        "en": "Local-first workbench to design, natively deploy and verify Subagent / Skill definitions for Claude Code, Codex and Gemini CLI.",
+        "zh": "本地优先的能力设计工作台：采访需求、生成可审阅的 Subagent/Skill 定义，原生部署到 Claude Code、Codex、Gemini CLI，并用真实 CLI 验证。"
+      },
+      "problem": {
+        "en": "Turning a repeated task into a reusable agent usually ends as a pasted prompt or a hand-written config that drifts — with no diff before a file lands on disk and no proof the host actually loaded it.",
+        "zh": "把重复工作做成可复用的智能体，往往只剩一段粘贴的提示词或一份会漂移的手写配置；写入前没有 diff，也无法证明宿主真的加载了它。"
+      },
+      "audience": {
+        "en": "Builders who maintain project-scoped agents and skills across several CLI hosts and want one reviewable source instead of scattered prompt files.",
+        "zh": "需要在多个 CLI 宿主间维护项目级 agent/skill、希望用一份可审阅的源而不是零散提示词文件的开发者。"
+      },
+      "whatItDoes": {
+        "en": "Interviews the task with a real model, keeps one canonical definition with revisions, shows the exact path and diff before an atomic write, records an approval hash, then runs the host CLI to capture discovery, invocation, marker and source hashes — binding PASS to the current revision and deployment.",
+        "zh": "用真实模型采访需求，维护一份带修订的规范定义；写入前展示真实路径与 diff 并做原子写入、记录审批哈希；再用宿主 CLI 运行验证，采集发现、调用、标记与源码哈希，并把 PASS 绑定到当前修订与部署。"
+      },
+      "stageNote": {
+        "en": "Public v0.1.0 source (MIT). Verified locally on Windows 11 with Node 24: 65 automated tests, ESLint and a TypeScript strict build pass. Native verification availability depends on each host CLI's login and account; blocked hosts are reported as blocked, never faked.",
+        "zh": "已公开 v0.1.0 源码（MIT）。作者在 Windows 11 + Node 24 本机验证：65 项自动化测试、ESLint 与 TypeScript 严格构建通过。原生验证取决于各宿主 CLI 的登录与账号；受阻宿主如实标记，不伪造 PASS。"
+      },
+      "platformRequirements": {
+        "en": "Node.js 24+, npm, and at least one of Claude Code, Codex or Gemini CLI on PATH for native verification.",
+        "zh": "Node.js 24+、npm，以及路径中至少一个 Claude Code / Codex / Gemini CLI 用于原生验证。"
+      },
+      "knownLimits": {
+        "en": "The Designer needs a real model (no mock fallback); native verification is only as available as your installed CLIs and login state; a Skill is instructions, not a sandbox; v0.1 does not execute automations or multi-agent workflows.",
+        "zh": "设计采访需要真实模型（无模拟回退）；原生验证取决于本机 CLI 与登录状态；Skill 是指令而非沙箱；v0.1 不执行定时任务或多智能体工作流。"
+      },
+      "stack": ["Node.js 24+", "TypeScript", "React 19", "Vite", "Express", "SQLite (node:sqlite)", "Zod"],
+      "runCommand": "npm install && npm run build && npm start",
+      "defaultPort": 4317,
+      "license": {
+        "spdx": "MIT",
+        "note": {
+          "en": "Own code MIT; third-party notices in THIRD_PARTY_NOTICES.md (React, Vite, Express, Zod, diff, cross-spawn, Apfel Grotezk OFL).",
+          "zh": "自有代码 MIT；第三方声明见 THIRD_PARTY_NOTICES.md（React、Vite、Express、Zod、diff、cross-spawn、Apfel Grotezk OFL）。"
+        }
+      },
+      "source": {
+        "url": "https://github.com/AIMetaPhD/agent-studio-oss",
+        "repo": "AIMetaPhD/agent-studio-oss",
+        "branch": "main",
+        "commitSha": "61cce6f2c6c2eddcd66e4ea8b3dba5ebe8583eec",
+        "checkedAt": "2026-12-07"
+      },
+      "release": {
+        "tag": null,
+        "url": null,
+        "hasDownloadableArchive": false,
+        "archiveAssetName": null,
+        "archiveKind": "none"
+      },
+      "ctas": {
+        "primary": {
+          "kind": "local-guide",
+          "label": { "en": "Local Run Guide", "zh": "本地运行指南" },
+          "url": "https://github.com/AIMetaPhD/agent-studio-oss#quick-start"
+        },
+        "secondary": [
+          {
+            "kind": "view-source",
+            "label": { "en": "View Source", "zh": "查看源码" },
+            "url": "https://github.com/AIMetaPhD/agent-studio-oss"
+          }
+        ]
+      },
+      "media": {
+        "kind": "official-screenshot",
+        "src": "/media/agent-studio-promo-x.png",
+        "width": 1200,
+        "height": 630,
+        "alt": {
+          "en": "Agent Studio v0.1.0 workbench: a Handoff Evidence Reviewer skill definition with stage bar, canonical card and host dossier.",
+          "zh": "Agent Studio v0.1.0 工作台：Handoff Evidence Reviewer 技能定义，含阶段栏、规范卡与宿主侧栏。"
+        },
+        "caption": {
+          "en": "Official promotional render of the v0.1.0 UI (X 1200×630). A Threads 1080×1350 variant is included in the gallery.",
+          "zh": "v0.1.0 官方宣传渲染图（X 1200×630）；画廊内附 Threads 1080×1350 竖版。"
+        },
+        "attribution": "Official promotional render of the Agent Studio v0.1.0 workbench UI.",
+        "license": "MIT",
+        "gallery": [
+          {
+            "src": "/media/agent-studio-promo-x.png",
+            "width": 1200,
+            "height": 630,
+            "alt": { "en": "Agent Studio promotional card, landscape 1200×630", "zh": "Agent Studio 横版宣传图 1200×630" },
+            "caption": { "en": "Landscape promo for X: headline over the live workbench.", "zh": "X 横版宣传图：标题叠在实际工作台界面之上。" }
+          },
+          {
+            "src": "/media/agent-studio-promo-threads.png",
+            "width": 1080,
+            "height": 1350,
+            "alt": { "en": "Agent Studio promotional card, portrait 1080×1350", "zh": "Agent Studio 竖版宣传图 1080×1350" },
+            "caption": { "en": "Portrait 4:5 promo for Threads.", "zh": "Threads 4:5 竖版宣传图。" }
+          }
+        ]
+      },
+      "tags": ["agent", "skills", "subagents", "claude-code", "codex", "gemini-cli", "local-first", "verification"]
     }
   ]
 }
