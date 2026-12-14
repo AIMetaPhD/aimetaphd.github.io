@@ -1,0 +1,52 @@
+{
+  "home": {
+    "title": "AIMetaPhD Product Gallery",
+    "h1_count": 1,
+    "agent_studio_cards": 3
+  },
+  "agent_dossier": {
+    "title": "Agent Studio · AIMetaPhD Product Gallery",
+    "ctas": [
+      [
+        "中文",
+        "/zh/projects/agent-studio/"
+      ],
+      [
+        "← Back to directory",
+        "/directory/"
+      ],
+      [
+        "Local Run Guide ↗",
+        "https://github.com/AIMetaPhD/agent-studio-oss#quick-start"
+      ],
+      [
+        "View Source ↗",
+        "https://github.com/AIMetaPhD/agent-studio-oss"
+      ]
+    ],
+    "promo_imgs": 2,
+    "stage_text_present": true
+  },
+  "directory": {
+    "cards_total": 12,
+    "visible_after_search": 1,
+    "counter": "Showing 1 of 12 verified public works",
+    "url_after_search": "http://127.0.0.1:14323/directory/?q=Agent+Studio",
+    "visible_agent_collab": 5,
+    "url_after_task": "http://127.0.0.1:14323/directory/?task=agent-collab"
+  },
+  "404": {
+    "title": "404 · AIMetaPhD Product Gallery",
+    "back_links": 6
+  },
+  "zh_dossier": {
+    "title": "Agent Studio · AIMetaPhD 产品展馆",
+    "html_lang": "zh-CN"
+  },
+  "mobile": {
+    "home_overflow_px": 0,
+    "dossier_overflow_px": 0
+  },
+  "console_errors": [],
+  "failed_requests": []
+}

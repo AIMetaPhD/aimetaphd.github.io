@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-12-14T18:02:51.517171+00:00",
+  "anonymous": true,
+  "note": "post-fix recheck (candidate 982a887)",
+  "results": [
+    {
+      "url": "https://aimetaphd.github.io/",
+      "status": 200,
+      "bytes": 40214,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": true,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": true,
+        "has_quick_start_cta": false,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/zh/",
+      "status": 200,
+      "bytes": 40455,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": true,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": true,
+        "has_quick_start_cta": false,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/directory/",
+      "status": 200,
+      "bytes": 68441,
+      "checks": {
+        "has_promo_pill_en": true,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": true,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/projects/agent-studio/",
+      "status": 200,
+      "bytes": 24180,
+      "checks": {
+        "has_promo_pill_en": true,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": false,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/zh/projects/agent-studio/",
+      "status": 200,
+      "bytes": 24274,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": true,
+        "has_old_repo_screenshot_pill": false,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/media/agent-studio-promo-x.png",
+      "status": 200,
+      "bytes": 346304,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": false,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/404.html",
+      "status": 200,
+      "bytes": 10073,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": false,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_ws_cancel_hide_css": false
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/qa-nonexistent-path-probe/",
+      "status": 404,
+      "bytes": 10073,
+      "checks": {
+        "has_promo_pill_en": false,
+        "has_promo_pill_zh": false,
+        "has_old_repo_screenshot_pill": false,
+        "has_old_live_workbench": false,
+        "has_new_promo_caption": false,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_ws_cancel_hide_css": false
+      }
+    }
+  ]
+}

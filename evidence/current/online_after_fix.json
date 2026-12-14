@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-14T18:08:20.218239+00:00",
+  "anonymous": true,
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 40214,
+      "has_promo_label": false,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/zh/",
+      "status": 200,
+      "bytes": 40455,
+      "has_promo_label": false,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/directory/",
+      "status": 200,
+      "bytes": 68441,
+      "has_promo_label": true,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/zh/directory/",
+      "status": 200,
+      "bytes": 68832,
+      "has_promo_label": true,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/projects/agent-studio/",
+      "status": 200,
+      "bytes": 24180,
+      "has_promo_label": true,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/zh/projects/agent-studio/",
+      "status": 200,
+      "bytes": 24274,
+      "has_promo_label": true,
+      "has_agent_studio": true,
+      "has_contain_class": true,
+      "has_12": true
+    },
+    {
+      "path": "/media/agent-studio-promo-x.png",
+      "status": 200,
+      "bytes": 193337,
+      "has_promo_label": false,
+      "has_agent_studio": false,
+      "has_contain_class": false,
+      "has_12": false
+    },
+    {
+      "path": "/media/agent-studio-promo-threads.png",
+      "status": 200,
+      "bytes": 289683,
+      "has_promo_label": false,
+      "has_agent_studio": false,
+      "has_contain_class": false,
+      "has_12": false
+    },
+    {
+      "path": "/404.html",
+      "status": 200,
+      "bytes": 10073,
+      "has_promo_label": false,
+      "has_agent_studio": true,
+      "has_contain_class": false,
+      "has_12": true
+    },
+    {
+      "path": "/definitely-not-a-real-page-probe/",
+      "status": 404,
+      "bytes": 10073
+    }
+  ]
+}

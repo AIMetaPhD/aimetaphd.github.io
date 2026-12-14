@@ -20,6 +20,7 @@ The MIT License does **not** override or re-license bundled third-party fonts, r
 | `agentroundtable-mock.webp` | Captured locally from `AIMetaPhD/agentroundtable` v0.1.0 (`9bff9a2`) in offline `R2_PROVIDER_MOCK=1` mode | MIT repository |
 | `agent-latex-workflow-ui.webp` | Captured locally from `AIMetaPhD/agent-latex-workflow` v0.1.0 (`95f5527`) Local Companion UI | MIT repository |
 | `muse-invite-hub-live.webp` | Live snapshot of `https://muse-invite-hub.pages.dev/` (2026-11-26) | External live site; repository/license not publicly exposed |
+| `agent-studio-promo-x.png`, `agent-studio-promo-threads.png` | Official Agent Studio v0.1.0 promotional renders of the real workbench UI (landscape 1200×630 and portrait 1080×1350); project: `AIMetaPhD/agent-studio-oss` | MIT repository; caption in catalog labels both as official promotional renders; UI shows the synthetic Handoff Evidence Reviewer demo and the generic demo path `C:\Users\Public\agent-studio-demo` |
 
 ## Linked Repositories with Non-MIT Licenses
 

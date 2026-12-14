@@ -1,0 +1,136 @@
+{
+  "checkedAt": "2026-12-14T17:38:58.955532+00:00",
+  "anonymous": true,
+  "results": [
+    {
+      "url": "https://aimetaphd.github.io/",
+      "status": 200,
+      "bytes": 39938,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/zh/",
+      "status": 200,
+      "bytes": 40179,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/directory/",
+      "status": 200,
+      "bytes": 68147,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 13
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/zh/directory/",
+      "status": 200,
+      "bytes": 68532,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 13
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/projects/agent-studio/",
+      "status": 200,
+      "bytes": 23886,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_promo_render_caption": true,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/zh/projects/agent-studio/",
+      "status": 200,
+      "bytes": 23974,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": true,
+        "has_quick_start_cta": true,
+        "has_promo_render_caption": true,
+        "has_repo_screenshot_pill": true,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/media/agent-studio-promo-x.png",
+      "status": 200,
+      "bytes": 346304,
+      "checks": {
+        "has_agent_studio": false,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": false,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/media/agent-studio-promo-threads.png",
+      "status": 200,
+      "bytes": 520939,
+      "checks": {
+        "has_agent_studio": false,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": false,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/404.html",
+      "status": 200,
+      "bytes": 10073,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": false,
+        "dir_card_count": 0
+      }
+    },
+    {
+      "url": "https://aimetaphd.github.io/qa-nonexistent-path-probe/",
+      "status": 404,
+      "bytes": 10073,
+      "checks": {
+        "has_agent_studio": true,
+        "has_no_release_label": false,
+        "has_quick_start_cta": false,
+        "has_promo_render_caption": false,
+        "has_repo_screenshot_pill": false,
+        "dir_card_count": 0
+      }
+    }
+  ]
+}

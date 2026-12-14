@@ -1,0 +1,27 @@
+{
+  "en_pill": "Official Promo Render",
+  "en_object_fit": "contain",
+  "en_img_natural": [
+    1200,
+    630
+  ],
+  "en_img_box": [
+    1238,
+    774
+  ],
+  "en_extra_caption": "Portrait 4:5 promo for Threads.",
+  "zh_pill": "官方宣传渲染图",
+  "zh_extra_caption": "Threads 4:5 竖版宣传图。",
+  "dir_cards_after_search": 1,
+  "custom_clear_count": 1,
+  "custom_clear_visible": true,
+  "cancel_pseudo": [
+    "normal",
+    "auto",
+    "block"
+  ],
+  "after_clear_value": "",
+  "after_clear_cards": 12,
+  "overflow_320_en": 0,
+  "overflow_320_zh": 0
+}
