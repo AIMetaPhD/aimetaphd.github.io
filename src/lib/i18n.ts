@@ -56,6 +56,7 @@ export const strings = {
     dossierNoRunCmd: 'No local server command (online service or static repository)',
     mediaKindLabels: {
       'official-screenshot': 'Official Repo Screenshot',
+      'promo-render': 'Official Promo Render',
       'runtime-screenshot-synthetic': 'Runtime Demo (Synthetic Data)',
       'live-capture': 'Live Site Snapshot',
       'text-dossier': 'Verified Text Dossier (No UI Screenshot)',
@@ -138,6 +139,7 @@ export const strings = {
     dossierNoRunCmd: '无本地服务端启动命令（在线网站或纯资料仓库）',
     mediaKindLabels: {
       'official-screenshot': '仓库公开截图',
+      'promo-render': '官方宣传渲染图',
       'runtime-screenshot-synthetic': '实机运行截图（合成示例数据）',
       'live-capture': '线上网页实测截图',
       'text-dossier': '核查文字档案（无界面截图）',

@@ -34,7 +34,7 @@ export interface MediaGalleryItem {
 }
 
 export interface ProjectMedia {
-  kind: 'official-screenshot' | 'runtime-screenshot-synthetic' | 'live-capture' | 'text-dossier';
+  kind: 'official-screenshot' | 'promo-render' | 'runtime-screenshot-synthetic' | 'live-capture' | 'text-dossier';
   src: string | null;
   width: number | null;
   height: number | null;

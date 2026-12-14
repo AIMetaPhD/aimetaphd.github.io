@@ -46,6 +46,7 @@ const VALID_CTA_KINDS = new Set([
 
 const VALID_MEDIA_KINDS = new Set([
   'official-screenshot',
+  'promo-render',
   'runtime-screenshot-synthetic',
   'live-capture',
   'text-dossier',

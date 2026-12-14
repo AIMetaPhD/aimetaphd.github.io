@@ -20,7 +20,7 @@ const ui = t(locale);
 const mediaKindLabel = ui.mediaKindLabels[project.media.kind];
 ---
 
-<figure class:list={['media-frame', { 'media-frame--compact': compact }]}>
+<figure class:list={['media-frame', { 'media-frame--compact': compact, 'media-frame--contain': project.media.kind === 'promo-render' }]}>
   <div class="media-bar">
     <span class="mono">№ {project.archiveNumber}</span>
     <span class="media-kind-pill">{mediaKindLabel}</span>
@@ -109,6 +109,16 @@ const mediaKindLabel = ui.mediaKindLabels[project.media.kind];
     height: 100%;
     object-fit: cover;
     object-position: top left;
+  }
+
+  /* Promotional renders keep their full composition (e.g. 1200×630) instead of being cropped. */
+  .media-frame--contain .media-viewport {
+    background: var(--ground-alt);
+  }
+
+  .media-frame--contain .media-viewport img {
+    object-fit: contain;
+    object-position: center;
   }
 
   .dossier-plate {

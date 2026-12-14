@@ -509,6 +509,16 @@ const noJsText = ui.noJsBanner.replace('{total}', String(totalCount));
     border-radius: 4px;
   }
 
+  /* The custom clear button is the single clear affordance; hide the native search cancel icon. */
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search-input::-ms-clear {
+    display: none;
+  }
+
   .clear-search-btn {
     position: absolute;
     right: 0.125rem;

@@ -1124,7 +1124,7 @@
         ]
       },
       "media": {
-        "kind": "official-screenshot",
+        "kind": "promo-render",
         "src": "/media/agent-studio-promo-x.png",
         "width": 1200,
         "height": 630,
@@ -1144,7 +1144,7 @@
             "width": 1200,
             "height": 630,
             "alt": { "en": "Agent Studio promotional card, landscape 1200×630", "zh": "Agent Studio 横版宣传图 1200×630" },
-            "caption": { "en": "Landscape promo for X: headline over the live workbench.", "zh": "X 横版宣传图：标题叠在实际工作台界面之上。" }
+            "caption": { "en": "Landscape promo for X: headline above the Agent Studio workbench UI (promotional render).", "zh": "X 横版宣传图：标题位于 Agent Studio 工作台界面之上（官方宣传渲染图）。" }
           },
           {
             "src": "/media/agent-studio-promo-threads.png",
